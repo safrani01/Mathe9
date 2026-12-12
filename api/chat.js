@@ -21,6 +21,7 @@ export default async function handler(req, res) {
       return res.status(400).json({ code: 'invalid_messages' });
     }
     let imageCount = 0;
+    let imageChars = 0;
     const safeMessages = [];
     for (const message of messages) {
       if (!message || !['user', 'assistant'].includes(message.role)) return res.status(400).json({ code: 'invalid_role' });
@@ -34,10 +35,12 @@ export default async function handler(req, res) {
             parts.push({ type: 'text', text: part.text });
           } else if (part?.type === 'image_url' && typeof part.image_url?.url === 'string') {
             const url = part.image_url.url;
-            if (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(url) || url.length > 1800000) {
+            if (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(url) || url.length > 1100000) {
               return res.status(400).json({ code: 'image_rejected' });
             }
             imageCount++;
+            imageChars += url.length;
+            if (imageChars > 3300000) return res.status(400).json({ code: 'image_rejected' });
             if (imageCount > 3) return res.status(400).json({ code: 'image_rejected' });
             parts.push({ type: 'image_url', image_url: { url } });
           }
