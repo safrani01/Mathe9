@@ -994,7 +994,7 @@ home(){
   <section class="welcome"><div class="welcome-kicker">SCHÖN, DASS DU DA BIST ✨</div><h1>Mathe verstehen.<br><em>Selbstvertrauen</em> gewinnen.</h1><p>In deinem Tempo. Schritt für Schritt.</p><div class="welcome-orbit">${appArt.hero}</div></section>
   <section class="daily-card"><div class="daily-head"><div><span class="eyebrow">DEIN TAGESZIEL</span><h2>${done?'Stark gemacht!':d&&d.pos?'Weiter so!':'Eine kleine Runde?'} </h2></div><span class="daily-symbol">✦</span></div>
   <p class="muted">${done?`Geschafft · ${d.right} von ${d.list.length} richtig.`:d&&d.pos?`Du bist bei Aufgabe ${d.pos+1} von ${d.list.length}.`:'Gemischte Aufgaben, passend zu deinem Lernstand.'}</p>
-  ${d&&!done?'':`<div class="goal-picker"><span>Wie viele Aufgaben?</span><div class="seg">${[10,15,20].map(n=>`<button class="${S.goal===n?'on':''}" data-a="goal" data-n="${n}">${n}</button>`).join('')}</div></div>`}
+  ${d&&!done?'':`<div class="goal-picker"><span>Wie viele Aufgaben?</span><div class="seg">${[10,15,18,20].map(n=>`<button class="${S.goal===n?'on':''}" data-a="goal" data-n="${n}">${n}</button>`).join('')}</div></div>`}
   <button class="primary wide daily-cta" data-a="daily">${done?'↻ Noch eine Runde':d&&d.pos?'Weiterlernen →':'Jetzt starten →'}</button></section>
   <div class="stats-strip"><div><b>${streak()}</b><span>🔥 Lerntage</span></div><i></i><div><b>${today}</b><span>✏️ Heute gelöst</span></div><i></i><div><b>${due().length}</b><span>🔁 Wiederholen</span></div></div>
   <div class="learning-level"><div><span class="eyebrow">DEIN LERNSTAND</span><b>${levelName()}</b><small>${S.xp||0} Lernpunkte · Aufgaben passen sich deinem Können an</small></div><span class="level-gem">${['🌱','⚡','🏆'][S.level||0]}</span></div>
