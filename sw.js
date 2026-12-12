@@ -1,4 +1,4 @@
-const VERSION='mathe9-v5';
+const VERSION='mathe9-v6';
 const BASE=new URL('./',self.location.href);
 const SHELL=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',event=>{
