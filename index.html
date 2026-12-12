@@ -877,7 +877,7 @@ const NOAI='<p class="muted">Der kostenlose KI-Lehrer ist vorübergehend nicht v
 async function askInline(box,prompt){chat(box,'de')(prompt)}
 
 const KEY='mathe9_by_v1';
-let S={goal:18,stats:{},days:{},wrong:[],daily:null,theme:'',xp:0,level:1,recent:[],topicRecent:{}};
+let S={goal:18,stats:{},days:{},wrong:[],daily:null,theme:'',xp:0,level:0,recent:[],topicRecent:{}};
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.stats)S=Object.assign(S,v)}catch(e){}
 S.recent=S.recent||[];S.topicRecent=S.topicRecent||{};S.xp=S.xp||0;S.level=Number.isInteger(S.level)?S.level:1;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
