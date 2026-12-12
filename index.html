@@ -57,10 +57,57 @@ textarea,select{font:inherit;width:100%;padding:10px;border-radius:12px;border:1
 .bad{color:var(--no)}.part{border-top:1px solid var(--line);padding-top:4px;margin-top:10px}.text p{margin:.6em 0}
 #pwaBar{position:fixed;z-index:20;left:12px;right:12px;bottom:calc(68px + env(safe-area-inset-bottom));max-width:616px;margin:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:0 6px 24px #0002;display:none;align-items:center;gap:8px}
 #pwaBar.show{display:flex}#pwaBar .msg{font-size:13px;line-height:1.3;flex:1}#pwaBar button{padding:8px 10px;min-height:38px;font-size:13px}
+
+/* Mathe 9 · freundliches, modernes Lernoberflächen-Update */
+:root{--bg:#f3f6fc;--card:#fff;--tx:#17233d;--mu:#71809a;--ac:#315bd6;--line:#e4eaf4}
+:root[data-theme=dark]{--bg:#101827;--card:#1a2639;--tx:#edf3ff;--mu:#a4b2c9;--ac:#8ba8ff;--line:#2c3b52}
+body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.01em}
+#main{max-width:680px;padding:18px 17px calc(112px + env(safe-area-inset-bottom))}
+button{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+button:active{transform:scale(.98)}
+.theme{z-index:5;top:17px;right:max(16px,calc((100vw - 680px)/2 + 16px));border-radius:50%;width:42px;height:42px;box-shadow:0 4px 16px #172b5015;background:var(--card)}
+.home-top{display:flex;align-items:center;gap:11px;padding:2px 54px 18px 1px}
+.brand-mark{width:43px;height:43px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#2448ad,#6287f5);color:white;font-size:27px;font-weight:800;box-shadow:0 7px 18px #315bd633}
+.brand-copy{display:flex;flex-direction:column;line-height:1.2}.brand-copy b{font-size:15px;letter-spacing:.1em}.brand-copy small{font-size:9px;letter-spacing:.12em;color:var(--mu);margin-top:5px}
+.class-pill{margin-left:auto;background:#e8efff;color:#3155bd;border-radius:30px;padding:7px 10px;font-size:10px;font-weight:800;letter-spacing:.07em}
+:root[data-theme=dark] .class-pill{background:#263b68;color:#c4d2ff}
+.welcome{position:relative;overflow:hidden;padding:23px 21px 24px;border-radius:25px;background:linear-gradient(125deg,#18377e 0%,#315bd6 58%,#6689f2 100%);color:white;box-shadow:0 13px 30px #254ba52c;margin:0 0 15px}
+.welcome-kicker,.eyebrow{font-size:10px;letter-spacing:.13em;font-weight:800;opacity:.78}
+.welcome h1{font-size:clamp(25px,6vw,34px);line-height:1.12;letter-spacing:-.045em;margin:12px 0 9px;max-width:390px}
+.welcome h1 em{font-style:normal;color:#c5f2ee}.welcome p{font-size:13px;color:#e0e9ff;margin:0}
+.welcome-orbit{position:absolute;right:13px;bottom:-31px;width:135px;height:135px;border:1px solid #ffffff35;border-radius:50%;display:grid;place-items:center;font-size:76px;color:#ffffff35;transform:rotate(-12deg)}
+.daily-card{background:var(--card);border:1px solid var(--line);border-radius:23px;padding:19px;margin:14px 0;box-shadow:0 7px 22px #1a31500a}
+.daily-head{display:flex;align-items:center;justify-content:space-between}.daily-head .eyebrow{color:var(--ac)}.daily-head h2{font-size:20px;margin:5px 0}
+.daily-symbol{width:39px;height:39px;border-radius:13px;background:#fff2d8;color:#d28a22;display:grid;place-items:center;font-size:22px}
+.daily-card>p{font-size:13px;margin:7px 0 12px}.goal-picker{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0}.goal-picker>span{font-size:12px;color:var(--mu);font-weight:600}
+.goal-picker .seg{margin:0}.goal-picker .seg button{min-height:36px;padding:5px 13px;border-radius:10px;font-size:13px}
+.daily-cta{min-height:53px;border-radius:15px;background:linear-gradient(100deg,#315bd6,#5279eb);box-shadow:0 7px 16px #315bd632;font-size:15px}
+.stats-strip{display:flex;align-items:center;justify-content:space-around;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 7px;margin:14px 0 25px}
+.stats-strip div{display:flex;flex-direction:column;align-items:center;gap:2px}.stats-strip b{font-size:21px;color:var(--tx)}.stats-strip span{font-size:10px;color:var(--mu);white-space:nowrap}.stats-strip>i{height:31px;width:1px;background:var(--line)}
+.section-heading{margin:0 1px 12px}.section-heading .eyebrow{color:var(--ac)}.section-heading h2{font-size:20px;margin:4px 0}
+.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.feature-tile{position:relative;min-height:137px;text-align:left;border:1px solid var(--line);border-radius:19px;padding:15px;background:var(--card);display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 5px 18px #1a315009}
+.feature-icon{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;font-size:21px;margin-bottom:10px}
+.feature-tile b{font-size:14px}.feature-tile small{font-size:11px;margin-top:3px;color:var(--mu)}
+.tile-learn .feature-icon{background:#e8efff}.tile-photo .feature-icon{background:#e2f7f2}.tile-test .feature-icon{background:#fff1df}.tile-progress .feature-icon{background:#f2eaff}
+.tile-arrow{position:absolute;right:13px;top:13px;color:var(--mu);font-size:17px}
+.review-banner{display:flex;align-items:center;gap:12px;width:100%;margin:14px 0 0;padding:13px 14px;text-align:left;border:1px solid #dfe7fb;border-radius:17px;background:linear-gradient(100deg,#eef3ff,#f7f9ff);color:#233b75}
+:root[data-theme=dark] .review-banner{background:#202f4a;border-color:#354a70;color:#e3ebff}
+.review-icon{width:38px;height:38px;border-radius:12px;background:#fff;display:grid;place-items:center;font-size:20px}.review-banner span:nth-child(2){display:flex;flex-direction:column;flex:1}.review-banner b{font-size:13px}.review-banner small{font-size:11px;color:inherit;opacity:.72}.review-banner strong{font-size:22px}
+.home-foot{text-align:center;color:var(--mu);font-size:11px;margin:17px 0 0}
+nav{z-index:15;justify-content:space-around;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:7px 5px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -7px 24px #172b5009}
+nav button{font-size:10px;min-height:49px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:12px;padding:3px 2px}
+nav button span{font-size:21px;line-height:1.2}nav .on{color:var(--ac);background:#edf2ff}
+:root[data-theme=dark] nav .on{background:#263653}
+.card{border-radius:19px;box-shadow:0 5px 18px #1a315008}
+.primary{border-radius:13px}
+.topic{border-radius:15px;padding:13px;background:var(--card);border:1px solid var(--line)}
+@media(max-width:380px){#main{padding-left:12px;padding-right:12px}.welcome{padding:20px 17px}.feature-tile{padding:12px;min-height:130px}.stats-strip span{font-size:9px}.class-pill{font-size:9px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
 </style></head><body>
 <button class="theme" data-a="theme" aria-label="Hell/Dunkel">◐</button>
 <main id="main"></main><aside id="pwaBar" aria-live="polite"><span class="msg" id="pwaMsg">Mathe 9</span><button id="pwaAction" class="primary">Installieren</button><button id="pwaClose" aria-label="Schließen">×</button></aside>
-<nav><button data-a="tab" data-t="home" class="on"><span>🏠</span>Heute</button><button data-a="tab" data-t="learn"><span>📘</span>Lernen</button><button data-a="tab" data-t="probe"><span>📝</span>Probe</button><button data-a="tab" data-t="photo"><span>📷</span>Foto-Hilfe</button><button data-a="tab" data-t="stats"><span>📊</span>Fortschritt</button></nav>
+<nav><button data-a="tab" data-t="home" class="on"><span>⌂</span>Start</button><button data-a="tab" data-t="learn"><span>▤</span>Lernen</button><button data-a="tab" data-t="probe"><span>✎</span>Test</button><button data-a="tab" data-t="photo"><span>⌕</span>Foto</button><button data-a="tab" data-t="stats"><span>▥</span>Erfolg</button></nav>
 <script>// Themen nach LehrplanPLUS Gymnasium Bayern, Mathematik Jgst. 9
 const fig = (inner) => '<svg viewBox="0 0 320 180" class="fig" role="img">' + inner + '</svg>';
 const TOPICS = [
@@ -900,16 +947,23 @@ const PAGES={
 home(){
   const d=S.daily&&S.daily.date===dstr()?S.daily:null;
   const done=d&&d.pos>=d.list.length;
-  view(`<div class="hero"><h1>Mathe 9</h1><p>Gymnasium Bayern · LehrplanPLUS</p></div>
-  <div class="card"><h3>Heutige Übung</h3>
-  <p class="muted">${done?`Geschafft ✓ ${d.right}/${d.list.length} richtig.`:d&&d.pos?`Du bist bei Aufgabe ${d.pos+1} von ${d.list.length}.`:'Gemischte Aufgaben aus allen Themen. Schwache Themen kommen öfter.'}</p>
-  ${d&&!done?'':`<div class="seg">${[15,18,20].map(n=>`<button class="${S.goal===n?'on':''}" data-a="goal" data-n="${n}">${n}</button>`).join('')}</div>`}
-  <button class="primary wide" data-a="daily">${done?'Noch eine Runde':d&&d.pos?'Weitermachen':'Los geht’s'}</button></div>
-  <div class="grid3"><div class="card center"><b class="big">${streak()}</b><span class="muted">Tage in Folge</span></div>
-  <div class="card center"><b class="big">${(S.days[dstr()]||{}).n||0}</b><span class="muted">Aufgaben heute</span></div>
-  <div class="card center"><b class="big">${due().length}</b><span class="muted">zu wiederholen</span></div></div>
-  <div class="card"><h3>Fehler wiederholen</h3><button class="wide" data-a="tab" data-t="review">Fehler-Kartei öffnen</button></div>
-  <div class="card"><h3>Schulaufgabe steht an?</h3><button class="wide" data-a="tab" data-t="probe">Probe-Schulaufgabe erstellen</button></div>`);
+  const today=(S.days[dstr()]||{}).n||0;
+  view(`<div class="home-top"><div class="brand-mark">∑</div><div class="brand-copy"><b>MATHE 9</b><small>DEIN LERNBEGLEITER · BAYERN</small></div><span class="class-pill">KLASSE 9</span></div>
+  <section class="welcome"><div class="welcome-kicker">SCHÖN, DASS DU DA BIST ✨</div><h1>Mathe verstehen.<br><em>Selbstvertrauen</em> gewinnen.</h1><p>In deinem Tempo. Schritt für Schritt.</p><div class="welcome-orbit">π</div></section>
+  <section class="daily-card"><div class="daily-head"><div><span class="eyebrow">DEIN TAGESZIEL</span><h2>${done?'Stark gemacht!':d&&d.pos?'Weiter so!':'Eine kleine Runde?'} </h2></div><span class="daily-symbol">✦</span></div>
+  <p class="muted">${done?`Geschafft · ${d.right} von ${d.list.length} richtig.`:d&&d.pos?`Du bist bei Aufgabe ${d.pos+1} von ${d.list.length}.`:'Gemischte Aufgaben, passend zu deinem Lernstand.'}</p>
+  ${d&&!done?'':`<div class="goal-picker"><span>Wie viele Aufgaben?</span><div class="seg">${[10,15,20].map(n=>`<button class="${S.goal===n?'on':''}" data-a="goal" data-n="${n}">${n}</button>`).join('')}</div></div>`}
+  <button class="primary wide daily-cta" data-a="daily">${done?'↻ Noch eine Runde':d&&d.pos?'Weiterlernen →':'Jetzt starten →'}</button></section>
+  <div class="stats-strip"><div><b>${streak()}</b><span>🔥 Lerntage</span></div><i></i><div><b>${today}</b><span>✏️ Heute gelöst</span></div><i></i><div><b>${due().length}</b><span>🔁 Wiederholen</span></div></div>
+  <div class="section-heading"><div><span class="eyebrow">DEIN LERNRAUM</span><h2>Was möchtest du tun?</h2></div></div>
+  <div class="feature-grid">
+   <button class="feature-tile tile-learn" data-a="tab" data-t="learn"><span class="feature-icon">📚</span><b>Themen lernen</b><small>Erklärungen & Beispiele</small><span class="tile-arrow">↗</span></button>
+   <button class="feature-tile tile-photo" data-a="tab" data-t="photo"><span class="feature-icon">📸</span><b>Foto-Hilfe</b><small>Aufgabe zeigen & verstehen</small><span class="tile-arrow">↗</span></button>
+   <button class="feature-tile tile-test" data-a="tab" data-t="probe"><span class="feature-icon">📝</span><b>Probe-Schulaufgabe</b><small>Wie in der Schule üben</small><span class="tile-arrow">↗</span></button>
+   <button class="feature-tile tile-progress" data-a="tab" data-t="stats"><span class="feature-icon">🏆</span><b>Mein Fortschritt</b><small>Erfolge entdecken</small><span class="tile-arrow">↗</span></button>
+  </div>
+  <button class="review-banner" data-a="tab" data-t="review"><span class="review-icon">🧠</span><span><b>Fehler werden zu Erfolgen</b><small>${due().length?due().length+' Aufgaben warten auf Wiederholung.':'Deine Fehler-Kartei im Blick behalten.'}</small></span><strong>›</strong></button>
+  <p class="home-foot">Jeder Rechenschritt bringt dich weiter. 💙</p>`);
 },
 learn(){
   view(`<h2>Themen</h2>${TOPICS.map(t=>`<button class="topic" data-a="learn" data-t="${t.id}"><span class="ic">${t.icon}</span><span class="grow"><b>${t.name}</b><small>Lernbereich ${t.nr}${pct(t.id)!==null?' · '+pct(t.id)+' % richtig':''}</small></span>›</button>`).join('')}`);
