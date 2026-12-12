@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123c8c">
+<meta name="apple-mobile-web-app-title" content="Mathe 9">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon.svg">
+<link rel="manifest" href="./manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Mathe 9 Gymnasium Bayern</title>
 <meta name="claude:search" content="Mathematik-Lernapp für die 9. Klasse Gymnasium in Bayern mit Lektionen, täglichen Übungen, Probe-Schulaufgaben. Mathe 9 Trainer.">
@@ -50,9 +55,11 @@ textarea,select{font:inherit;width:100%;padding:10px;border-radius:12px;border:1
 .seg.col{flex-direction:column}.thumb{padding:4px;font-size:12px}.thumb img{display:block;width:76px;height:76px;object-fit:cover;border-radius:8px}
 .me{margin:10px 0 0 40px;background:var(--ac);color:var(--card);padding:10px 12px;border-radius:14px}
 .bad{color:var(--no)}.part{border-top:1px solid var(--line);padding-top:4px;margin-top:10px}.text p{margin:.6em 0}
-[data-t=photo],[data-a=explain],[data-a=again],.ai{display:none!important}</style></head><body>
+#pwaBar{position:fixed;z-index:20;left:12px;right:12px;bottom:calc(68px + env(safe-area-inset-bottom));max-width:616px;margin:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:0 6px 24px #0002;display:none;align-items:center;gap:8px}
+#pwaBar.show{display:flex}#pwaBar .msg{font-size:13px;line-height:1.3;flex:1}#pwaBar button{padding:8px 10px;min-height:38px;font-size:13px}
+</style></head><body>
 <button class="theme" data-a="theme" aria-label="Hell/Dunkel">◐</button>
-<main id="main"></main>
+<main id="main"></main><aside id="pwaBar" aria-live="polite"><span class="msg" id="pwaMsg">Mathe 9</span><button id="pwaAction" class="primary">Installieren</button><button id="pwaClose" aria-label="Schließen">×</button></aside>
 <nav><button data-a="tab" data-t="home" class="on"><span>🏠</span>Heute</button><button data-a="tab" data-t="learn"><span>📘</span>Lernen</button><button data-a="tab" data-t="probe"><span>📝</span>Probe</button><button data-a="tab" data-t="photo"><span>📷</span>Foto-Hilfe</button><button data-a="tab" data-t="stats"><span>📊</span>Fortschritt</button></nav>
 <script>// Themen nach LehrplanPLUS Gymnasium Bayern, Mathematik Jgst. 9
 const fig = (inner) => '<svg viewBox="0 0 320 180" class="fig" role="img">' + inner + '</svg>';
@@ -712,7 +719,7 @@ function md(s){ // sehr einfaches, sicheres Markdown
   }
   return out+(list?`</${list}>`:'');
 }
-const RULES=lang=>`Du bist eine geduldige Mathematik-Lehrkraft. Dein Schüler besucht die 9. Klasse eines Gymnasiums in Bayern (LehrplanPLUS). Antworte ${lang==='tr'?'auf Türkisch (mathematische Fachbegriffe zusätzlich auf Deutsch in Klammern)':'auf Deutsch'}, in einfacher, freundlicher Sprache. Verwende nur Stoff, den er kennen kann. Schreibe Formeln mit normalen Zeichen (x², √, ·, :, ≠, α), niemals mit LaTeX oder Dollarzeichen. Keine Tabellen. Rechne sorgfältig und mache am Ende eine Probe, wenn möglich. Wenn etwas unleserlich ist oder fehlt, sage das und rate nicht. Bei Themen, die nichts mit Schule zu tun haben, lehne freundlich ab.`;
+const RULES=lang=>`Du bist eine geduldige Mathematik-Lehrkraft. Dein Schüler besucht die 9. Klasse eines Gymnasiums in Bayern (LehrplanPLUS). Antworte immer auf Deutsch, in einfacher, freundlicher Sprache. Verwende nur Stoff, den er kennen kann. Schreibe Formeln mit normalen Zeichen (x², √, ·, :, ≠, α), niemals mit LaTeX oder Dollarzeichen. Keine Tabellen. Rechne sorgfältig und mache am Ende eine Probe, wenn möglich. Wenn etwas unleserlich ist oder fehlt, sage das und rate nicht. Bei Themen, die nichts mit Schule zu tun haben, lehne freundlich ab.`;
 const MODES={
  explain:'Löse die Aufgabe und erkläre sie ausführlich: 1. Was ist gegeben und gesucht? 2. Welche Idee oder Regel braucht man und warum? 3. Jeden Rechenschritt einzeln mit Begründung. 4. Ergebnis und Probe. 5. Typischer Fehler. 6. Eine ähnliche Übungsaufgabe (ohne Lösung).',
  hint:'Verrate die Lösung NICHT. Erkläre kurz, worum es geht, gib einen ersten Tipp und stelle eine Frage, die zum nächsten Schritt führt.',
@@ -906,7 +913,7 @@ PAGES.photo=async()=>{
   <div class="row"><label class="btn grow">📷 Kamera<input type="file" accept="image/*" capture="environment" hidden></label><label class="btn grow">🖼 Galerie<input type="file" accept="image/*" multiple hidden></label></div>
   <div id="thumbs" class="row"></div>
   <h4>Was soll der Lehrer tun?</h4><div class="seg col">${[['explain','Ausführlich erklären'],['hint','Nur einen Tipp geben'],['check','Meinen Lösungsweg prüfen']].map(([k,v])=>`<button class="${pmode===k?'on':''}" data-a="pmode" data-n="${k}">${v}</button>`).join('')}</div>
-  <h4>Sprache der Erklärung</h4><div class="seg"><button class="${S.lang!=='tr'?'on':''}" data-a="lang" data-n="de">Deutsch</button><button class="${S.lang==='tr'?'on':''}" data-a="lang" data-n="tr">Türkçe</button></div>
+  
   <textarea id="note" rows="2" placeholder="Optional: z. B. „Nur Aufgabe 3b“"></textarea>
   <button class="primary wide" data-a="solve">Lösung erklären</button></div><div id="chat"></div>`);
   document.querySelectorAll('input[type=file]').forEach(i=>i.onchange=()=>{photos=photos.concat([...i.files]).slice(-limits.images.maxCount);i.value='';thumbs()});
@@ -927,9 +934,8 @@ document.addEventListener('click',e=>{
   else if(a==='newexam'){exam=null;go('probe')}
   else if(a==='examquit'){if(!exam.done&&!b.dataset.sure){b.dataset.sure=1;b.textContent='Wirklich abbrechen?';return}exam=null;clearInterval(timer);go('probe')}
   else if(a==='pmode'){pmode=b.dataset.n;setOn(b)}
-  else if(a==='lang'){S.lang=b.dataset.n;save();setOn(b)}
   else if(a==='rm'){photos.splice(+b.dataset.i,1);thumbs()}
-  else if(a==='solve'){if(!photos.length){b.textContent='Bitte zuerst ein Foto wählen';return}b.textContent='Neue Erklärung starten';const note=$('#note').value.trim();chat($('#chat'),S.lang||'de',[...photos])(MODES[pmode]+(note?'\nHinweis des Schülers: '+note:'')+'\nDie Aufgabe steht auf den beigefügten Fotos. Schreibe sie zuerst kurz ab.')}
+  else if(a==='solve'){if(!photos.length){b.textContent='Bitte zuerst ein Foto wählen';return}b.textContent='Neue Erklärung starten';const note=$('#note').value.trim();chat($('#chat'),'de',[...photos])(MODES[pmode]+(note?'\nHinweis des Schülers: '+note:'')+'\nDie Aufgabe steht auf den beigefügten Fotos. Schreibe sie zuerst kurz ab.')}
   else if(a==='explain'){const q=run.list[run.pos];b.disabled=true;askInline(b.nextElementSibling,MODES.explain+'\nAufgabe: '+plain(q.q)+(q.opts?'\nAuswahl: '+q.opts.map(plain).join(' | '):'')+'\nLaut App richtige Antwort: '+plain(String(q.ans))+' (prüfe das selbst).')}
   else if(a==='again'){const l=LESSONS[t][+b.dataset.i];b.disabled=true;askInline(b.nextElementSibling,'Der Schüler hat folgende Lektion nicht verstanden. Erkläre sie noch einmal ganz anders: mit einem Alltagsbild, in kleinen Schritten, mit zwei neuen Beispielen und einer kleinen Frage am Ende.\nLektion „'+l.t+'“:\n'+plain(l.h))}
   else if(a==='practice')start(makeSet(10,[t]),'Üben','topic');
@@ -951,4 +957,33 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='in')$('[data-a=check]').click()});
 if(S.theme)document.documentElement.dataset.theme=S.theme;
 go('home');
+</script><script>
+(()=> {
+ const bar=document.getElementById('pwaBar'), msg=document.getElementById('pwaMsg'), action=document.getElementById('pwaAction'), close=document.getElementById('pwaClose');
+ let installPrompt=null, reg=null;
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ const standalone=()=>window.matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
+ const show=(text,label,fn)=>{msg.textContent=text;action.textContent=label;action.onclick=fn;bar.classList.add('show')};
+ close.onclick=()=>bar.classList.remove('show');
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;if(!standalone())show('Mathe 9 auf dem Startbildschirm installieren.','Installieren',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;bar.classList.remove('show')})});
+ window.addEventListener('appinstalled',()=>{installPrompt=null;bar.classList.remove('show')});
+ if(ios&&!standalone())show('Auf dem iPhone: Teilen antippen und „Zum Home-Bildschirm“ wählen.','So geht’s',()=>alert('1. In Safari diese Seite öffnen.\n2. Unten auf „Teilen“ tippen.\n3. „Zum Home-Bildschirm“ wählen.\n4. Mit „Hinzufügen“ bestätigen.'));
+ if('serviceWorker' in navigator){
+   const hadController=!!navigator.serviceWorker.controller;
+   navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(async registration=>{
+     reg=registration;
+     if(registration.waiting&&hadController)show('Eine neue Version von Mathe 9 ist bereit.','Jetzt aktualisieren',()=>registration.waiting.postMessage({type:'SKIP_WAITING'}));
+     try{await registration.update()}catch(e){}
+     registration.addEventListener('updatefound',()=>{
+       const worker=registration.installing;if(!worker)return;
+       worker.addEventListener('statechange',()=>{
+         if(worker.state==='installed'&&navigator.serviceWorker.controller)show('Eine neue Version von Mathe 9 ist bereit.','Jetzt aktualisieren',()=>worker.postMessage({type:'SKIP_WAITING'}));
+       });
+     });
+   }).catch(()=>{});
+   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController&&!window.__mathe9Reloaded){window.__mathe9Reloaded=true;location.reload()}});
+   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&reg)reg.update().catch(()=>{})});
+   window.addEventListener('pageshow',()=>{if(reg)reg.update().catch(()=>{})});
+ }
+})();
 </script></body></html>
