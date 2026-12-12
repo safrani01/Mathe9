@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123c8c">
+<meta name="apple-mobile-web-app-title" content="Mathe 9">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon.svg">
+<link rel="manifest" href="./manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Mathe 9 Gymnasium Bayern</title>
 <meta name="claude:search" content="Mathematik-Lernapp für die 9. Klasse Gymnasium in Bayern mit Lektionen, täglichen Übungen, Probe-Schulaufgaben. Mathe 9 Trainer.">
@@ -50,7 +55,7 @@ textarea,select{font:inherit;width:100%;padding:10px;border-radius:12px;border:1
 .seg.col{flex-direction:column}.thumb{padding:4px;font-size:12px}.thumb img{display:block;width:76px;height:76px;object-fit:cover;border-radius:8px}
 .me{margin:10px 0 0 40px;background:var(--ac);color:var(--card);padding:10px 12px;border-radius:14px}
 .bad{color:var(--no)}.part{border-top:1px solid var(--line);padding-top:4px;margin-top:10px}.text p{margin:.6em 0}
-[data-t=photo],[data-a=explain],[data-a=again],.ai{display:none!important}</style></head><body>
+</style></head><body>
 <button class="theme" data-a="theme" aria-label="Hell/Dunkel">◐</button>
 <main id="main"></main>
 <nav><button data-a="tab" data-t="home" class="on"><span>🏠</span>Heute</button><button data-a="tab" data-t="learn"><span>📘</span>Lernen</button><button data-a="tab" data-t="probe"><span>📝</span>Probe</button><button data-a="tab" data-t="photo"><span>📷</span>Foto-Hilfe</button><button data-a="tab" data-t="stats"><span>📊</span>Fortschritt</button></nav>
@@ -712,7 +717,7 @@ function md(s){ // sehr einfaches, sicheres Markdown
   }
   return out+(list?`</${list}>`:'');
 }
-const RULES=lang=>`Du bist eine geduldige Mathematik-Lehrkraft. Dein Schüler besucht die 9. Klasse eines Gymnasiums in Bayern (LehrplanPLUS). Antworte ${lang==='tr'?'auf Türkisch (mathematische Fachbegriffe zusätzlich auf Deutsch in Klammern)':'auf Deutsch'}, in einfacher, freundlicher Sprache. Verwende nur Stoff, den er kennen kann. Schreibe Formeln mit normalen Zeichen (x², √, ·, :, ≠, α), niemals mit LaTeX oder Dollarzeichen. Keine Tabellen. Rechne sorgfältig und mache am Ende eine Probe, wenn möglich. Wenn etwas unleserlich ist oder fehlt, sage das und rate nicht. Bei Themen, die nichts mit Schule zu tun haben, lehne freundlich ab.`;
+const RULES=lang=>`Du bist eine geduldige Mathematik-Lehrkraft. Dein Schüler besucht die 9. Klasse eines Gymnasiums in Bayern (LehrplanPLUS). Antworte immer auf Deutsch, in einfacher, freundlicher Sprache. Verwende nur Stoff, den er kennen kann. Schreibe Formeln mit normalen Zeichen (x², √, ·, :, ≠, α), niemals mit LaTeX oder Dollarzeichen. Keine Tabellen. Rechne sorgfältig und mache am Ende eine Probe, wenn möglich. Wenn etwas unleserlich ist oder fehlt, sage das und rate nicht. Bei Themen, die nichts mit Schule zu tun haben, lehne freundlich ab.`;
 const MODES={
  explain:'Löse die Aufgabe und erkläre sie ausführlich: 1. Was ist gegeben und gesucht? 2. Welche Idee oder Regel braucht man und warum? 3. Jeden Rechenschritt einzeln mit Begründung. 4. Ergebnis und Probe. 5. Typischer Fehler. 6. Eine ähnliche Übungsaufgabe (ohne Lösung).',
  hint:'Verrate die Lösung NICHT. Erkläre kurz, worum es geht, gib einen ersten Tipp und stelle eine Frage, die zum nächsten Schritt führt.',
@@ -906,7 +911,7 @@ PAGES.photo=async()=>{
   <div class="row"><label class="btn grow">📷 Kamera<input type="file" accept="image/*" capture="environment" hidden></label><label class="btn grow">🖼 Galerie<input type="file" accept="image/*" multiple hidden></label></div>
   <div id="thumbs" class="row"></div>
   <h4>Was soll der Lehrer tun?</h4><div class="seg col">${[['explain','Ausführlich erklären'],['hint','Nur einen Tipp geben'],['check','Meinen Lösungsweg prüfen']].map(([k,v])=>`<button class="${pmode===k?'on':''}" data-a="pmode" data-n="${k}">${v}</button>`).join('')}</div>
-  <h4>Sprache der Erklärung</h4><div class="seg"><button class="${S.lang!=='tr'?'on':''}" data-a="lang" data-n="de">Deutsch</button><button class="${S.lang==='tr'?'on':''}" data-a="lang" data-n="tr">Türkçe</button></div>
+  
   <textarea id="note" rows="2" placeholder="Optional: z. B. „Nur Aufgabe 3b“"></textarea>
   <button class="primary wide" data-a="solve">Lösung erklären</button></div><div id="chat"></div>`);
   document.querySelectorAll('input[type=file]').forEach(i=>i.onchange=()=>{photos=photos.concat([...i.files]).slice(-limits.images.maxCount);i.value='';thumbs()});
@@ -927,9 +932,8 @@ document.addEventListener('click',e=>{
   else if(a==='newexam'){exam=null;go('probe')}
   else if(a==='examquit'){if(!exam.done&&!b.dataset.sure){b.dataset.sure=1;b.textContent='Wirklich abbrechen?';return}exam=null;clearInterval(timer);go('probe')}
   else if(a==='pmode'){pmode=b.dataset.n;setOn(b)}
-  else if(a==='lang'){S.lang=b.dataset.n;save();setOn(b)}
   else if(a==='rm'){photos.splice(+b.dataset.i,1);thumbs()}
-  else if(a==='solve'){if(!photos.length){b.textContent='Bitte zuerst ein Foto wählen';return}b.textContent='Neue Erklärung starten';const note=$('#note').value.trim();chat($('#chat'),S.lang||'de',[...photos])(MODES[pmode]+(note?'\nHinweis des Schülers: '+note:'')+'\nDie Aufgabe steht auf den beigefügten Fotos. Schreibe sie zuerst kurz ab.')}
+  else if(a==='solve'){if(!photos.length){b.textContent='Bitte zuerst ein Foto wählen';return}b.textContent='Neue Erklärung starten';const note=$('#note').value.trim();chat($('#chat'),'de',[...photos])(MODES[pmode]+(note?'\nHinweis des Schülers: '+note:'')+'\nDie Aufgabe steht auf den beigefügten Fotos. Schreibe sie zuerst kurz ab.')}
   else if(a==='explain'){const q=run.list[run.pos];b.disabled=true;askInline(b.nextElementSibling,MODES.explain+'\nAufgabe: '+plain(q.q)+(q.opts?'\nAuswahl: '+q.opts.map(plain).join(' | '):'')+'\nLaut App richtige Antwort: '+plain(String(q.ans))+' (prüfe das selbst).')}
   else if(a==='again'){const l=LESSONS[t][+b.dataset.i];b.disabled=true;askInline(b.nextElementSibling,'Der Schüler hat folgende Lektion nicht verstanden. Erkläre sie noch einmal ganz anders: mit einem Alltagsbild, in kleinen Schritten, mit zwei neuen Beispielen und einer kleinen Frage am Ende.\nLektion „'+l.t+'“:\n'+plain(l.h))}
   else if(a==='practice')start(makeSet(10,[t]),'Üben','topic');
