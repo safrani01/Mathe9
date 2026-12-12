@@ -960,10 +960,12 @@ PAGES.photo=async()=>{
   view(`<h2>Foto-Hilfe</h2><div class="card"><p>Fotografiere die Aufgabe, die du nicht lösen kannst. Achte auf gutes Licht und darauf, dass alles lesbar ist. Keine Namen mit fotografieren.</p>
   <div class="row"><label class="btn grow">📷 Kamera<input type="file" accept="image/*" capture="environment" hidden></label><label class="btn grow">🖼 Galerie<input type="file" accept="image/*" multiple hidden></label></div>
   <div id="thumbs" class="row"></div>
+  <h4>Oder Aufgabe als Text eingeben</h4>
+  <textarea id="question" rows="4" placeholder="Schreibe deine Matheaufgabe hier hinein …\n\nBeispiel: Löse die Gleichung 3x + 5 = 20."></textarea>
+  <p class="muted small">Du kannst ein Foto machen, ein Bild aus der Galerie wählen oder die Aufgabe direkt eintippen. Beides zusammen ist auch möglich.</p>
   <h4>Was soll der Lehrer tun?</h4><div class="seg col">${[['explain','Ausführlich erklären'],['hint','Nur einen Tipp geben'],['check','Meinen Lösungsweg prüfen']].map(([k,v])=>`<button class="${pmode===k?'on':''}" data-a="pmode" data-n="${k}">${v}</button>`).join('')}</div>
-  
-  <textarea id="note" rows="2" placeholder="Optional: z. B. „Nur Aufgabe 3b“"></textarea>
-  <button class="primary wide" data-a="solve">Lösung erklären</button></div><div id="chat"></div>`);
+  <textarea id="note" rows="2" placeholder="Optional: z. B. „Nur Aufgabe 3b“ oder „Erkläre einfacher“"></textarea>
+  <button class="primary wide" data-a="solve">Lehrer fragen</button></div><div id="chat"></div>`);
   document.querySelectorAll('input[type=file]').forEach(i=>i.onchange=()=>{photos=photos.concat([...i.files]).slice(-3);i.value='';thumbs()});
 };
 function thumbs(){const t=$('#thumbs');t.innerHTML='';photos.forEach((f,i)=>{const b=document.createElement('button');b.className='thumb';b.dataset.a='rm';b.dataset.i=i;b.setAttribute('aria-label','Foto entfernen');const im=document.createElement('img');im.src=URL.createObjectURL(f);im.alt='Foto '+(i+1);b.append(im,'✕');t.append(b)})}
@@ -983,7 +985,7 @@ document.addEventListener('click',e=>{
   else if(a==='examquit'){if(!exam.done&&!b.dataset.sure){b.dataset.sure=1;b.textContent='Wirklich abbrechen?';return}exam=null;clearInterval(timer);go('probe')}
   else if(a==='pmode'){pmode=b.dataset.n;setOn(b)}
   else if(a==='rm'){photos.splice(+b.dataset.i,1);thumbs()}
-  else if(a==='solve'){if(!photos.length){b.textContent='Bitte zuerst ein Foto wählen';return}b.textContent='Neue Erklärung starten';const note=$('#note').value.trim();chat($('#chat'),'de',[...photos])(MODES[pmode]+(note?'\nHinweis des Schülers: '+note:'')+'\nDie Aufgabe steht auf den beigefügten Fotos. Schreibe sie zuerst kurz ab.')}
+  else if(a==='solve'){const question=$('#question').value.trim(),note=$('#note').value.trim();if(!photos.length&&!question){b.textContent='Bitte Foto auswählen oder Aufgabe eintippen';return}b.textContent='Neue Erklärung starten';const prompt=MODES[pmode]+(question?'\nAufgabe des Schülers (als Text eingegeben):\n'+question:'\nDie Aufgabe steht auf den beigefügten Fotos. Schreibe sie zuerst kurz ab.')+(note?'\nZusätzlicher Hinweis des Schülers: '+note:'');chat($('#chat'),'de',[...photos])(prompt,question||'Aufgabe anhand des Fotos lösen')}
   else if(a==='explain'){const q=run.list[run.pos];b.disabled=true;askInline(b.nextElementSibling,MODES.explain+'\nAufgabe: '+plain(q.q)+(q.opts?'\nAuswahl: '+q.opts.map(plain).join(' | '):'')+'\nLaut App richtige Antwort: '+plain(String(q.ans))+' (prüfe das selbst).')}
   else if(a==='again'){const l=LESSONS[t][+b.dataset.i];b.disabled=true;askInline(b.nextElementSibling,'Der Schüler hat folgende Lektion nicht verstanden. Erkläre sie noch einmal ganz anders: mit einem Alltagsbild, in kleinen Schritten, mit zwei neuen Beispielen und einer kleinen Frage am Ende.\nLektion „'+l.t+'“:\n'+plain(l.h))}
   else if(a==='practice')start(makeSet(10,[t]),'Üben','topic');
