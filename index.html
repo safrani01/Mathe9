@@ -1031,7 +1031,7 @@ stats(){
   <div class="card"><h3>Deine Erfolge</h3><p class="muted">Neue Abzeichen werden automatisch freigeschaltet.</p><div class="badge-grid">${earned.length?earned.map(x=>`<div class="achievement"><span>${x[0]}</span><b>${x[1]}</b><small>${x[2]}</small></div>`).join(''):'<p class="muted">Dein erstes Abzeichen wartet auf dich. Löse eine Aufgabe!</p>'}</div></div>
   <button class="link" data-a="reset">Fortschritt löschen</button>`);
 }
-}};
+};
 function learn(id,lang){
   const t=T(id);
   view(`<button class="link" data-a="${run?'back':'tab'}" data-t="learn">← ${run?'Zurück zur Übung':'Alle Themen'}</button><h2>${t.name}</h2>
