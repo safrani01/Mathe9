@@ -761,9 +761,6 @@ function chat(box,lang,images){
     if(shown)msgs.insertAdjacentHTML('beforeend',`<div class="me">${esc(shown)}</div>`);
     const el=document.createElement('div');el.className='card text';el.textContent='Der Lehrer denkt nach …';msgs.appendChild(el);
     const status=box.querySelector('.ai-status');
-    try{
-      if(images&&images.length&&!imageParts)imageParts=await Promise.all(images.slice(0,3).map(fileAsJpeg).then?[]:[]);
-    }catch(e){}
     if(images&&images.length&&!imageParts){
       try{imageParts=await Promise.all(images.slice(0,3).map(fileAsJpeg))}
       catch(e){el.innerHTML='<p class="bad">Das Foto konnte nicht vorbereitet werden. Bitte erneut auswählen.</p>';locked=false;return}
