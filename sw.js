@@ -1,6 +1,6 @@
-const VERSION='mathe9-v7';
+const VERSION='mathe9-v8';
 const BASE=new URL('./',self.location.href);
-const SHELL=['./','./index.html','./manifest.webmanifest','./icon.svg'];
+const SHELL=['./','./index.html','./manifest.webmanifest','./icon.svg','./apple-touch-icon.png'];
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(VERSION);
