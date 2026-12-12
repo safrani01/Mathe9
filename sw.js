@@ -21,7 +21,7 @@ self.addEventListener('fetch',event=>{
   const url=new URL(request.url);if(url.origin!==self.location.origin||!url.pathname.startsWith(BASE.pathname))return;
   event.respondWith((async()=>{
     const cache=await caches.open(VERSION);
-    try{const response=await fetch(request,{cache:'no-store'});if(response&&response.ok)event.waitUntil(cache.put(request,response.clone()));return response}
+    try{const response=await fetch(request,{cache:'no-store'});if(response&&response.ok)await cache.put(request,response.clone());return response}
     catch(error){const cached=await cache.match(request,{ignoreSearch:true});if(cached)return cached;if(request.mode==='navigate'){const shell=await cache.match(new URL('./index.html',BASE));if(shell)return shell}throw error}
   })());
 });
