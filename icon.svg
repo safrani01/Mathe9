@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#08b8ef"/><stop offset=".48" stop-color="#1265d9"/><stop offset="1" stop-color="#071d58"/></linearGradient><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff27a"/><stop offset=".45" stop-color="#ffc928"/><stop offset="1" stop-color="#e88a00"/></linearGradient></defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<g fill="none" stroke="#d7f4ff" stroke-width="8" opacity=".8" stroke-linecap="round"><path d="M56 126h142M76 102l-20 24 20 24"/><path d="M354 66h86M397 42v48"/><path d="M64 206q50-88 100 0"/></g>
+<path d="M105 355l151 34 151-34v88l-151 34-151-34z" fill="#f8fbff" stroke="#c5d9f6" stroke-width="8"/><path d="M256 389v88" stroke="#b8c9e6" stroke-width="6"/>
+<path d="M96 180l160-70 160 70-160 73z" fill="#071b49" stroke="#dbeafe" stroke-width="8" stroke-linejoin="round"/><path d="M171 213v55q85 54 170 0v-55" fill="#102b64" stroke="#dbeafe" stroke-width="7"/><path d="M416 180v80" stroke="#ffd23e" stroke-width="9"/><circle cx="416" cy="267" r="13" fill="#ffd23e"/>
+<text x="54" y="350" font-family="Arial,sans-serif" font-size="128" font-weight="800" fill="#fff">Mathe</text><text x="330" y="345" font-family="Arial,sans-serif" font-size="170" font-weight="900" fill="url(#gold)" stroke="#a85a00" stroke-width="4" paint-order="stroke">9</text>
+<path d="M170 424l190-42 20 25-190 42z" fill="#ffc52e"/><path d="M170 424l-25 34 45-9z" fill="#f4d4a0"/><path d="M360 382l20-4 20 25-20 4z" fill="#e9f2ff"/>
+</svg>
