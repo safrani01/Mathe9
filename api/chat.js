@@ -9,6 +9,7 @@ export default async function handler(req, res) {
     res.setHeader('Vary', 'Origin');
     res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    res.setHeader('Access-Control-Max-Age', '86400');
   }
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (origin !== ALLOWED_ORIGIN) return res.status(403).json({ code: 'forbidden' });
@@ -55,20 +56,26 @@ export default async function handler(req, res) {
       body: JSON.stringify({
         model: MODEL,
         messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...safeMessages],
-        temperature: 0.35,
         max_completion_tokens: 1400,
         stream: false
       })
     });
     if (upstream.status === 429) return res.status(429).json({ code: 'rate_limited' });
     if (upstream.status === 413) return res.status(413).json({ code: 'prompt_too_large' });
-    if (upstream.status === 401 || upstream.status === 403) return res.status(503).json({ code: 'missing_key' });
-    if (!upstream.ok) return res.status(503).json({ code: 'unavailable' });
+    if (upstream.status === 401 || upstream.status === 403) return res.status(503).json({ code: 'invalid_key' });
+    if (!upstream.ok) {
+      const providerBody = await upstream.json().catch(() => ({}));
+      const providerCode = providerBody?.error?.code || providerBody?.error?.type || '';
+      console.error('Groq request failed', upstream.status, providerCode);
+      if (upstream.status === 400 || upstream.status === 404) return res.status(502).json({ code: 'model_error' });
+      return res.status(502).json({ code: 'provider_error' });
+    }
     const data = await upstream.json();
     const reply = data?.choices?.[0]?.message?.content;
     if (typeof reply !== 'string' || !reply.trim()) return res.status(503).json({ code: 'unavailable' });
     return res.status(200).json({ reply });
   } catch (error) {
+    console.error('AI endpoint internal error', error?.name || 'Error');
     return res.status(503).json({ code: 'unavailable' });
   }
 }

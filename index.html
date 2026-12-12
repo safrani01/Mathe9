@@ -703,7 +703,7 @@ function makeExam(ids,minutes){
 }
 
 // KI-Lehrer: unabhängige, kostenlose Groq-API über einen sicheren Vercel-Endpunkt
-const AI_API_BASE='https://mathe9-ai-safrani01.vercel.app';
+const AI_API_BASE='https://mathe9-ai.vercel.app';
 const AI_ENDPOINT=AI_API_BASE+'/api/chat';
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 function md(s){
@@ -730,7 +730,10 @@ const ERR={
  overloaded:'Der kostenlose KI-Dienst ist gerade stark ausgelastet. Bitte in einigen Minuten erneut versuchen.',
  image_rejected:'Das Bild konnte nicht verarbeitet werden. Bitte ein klares Foto oder ein anderes Bild verwenden.',
  prompt_too_large:'Die Unterhaltung ist zu lang. Bitte mit „Neue Aufgabe“ neu beginnen.',
- unavailable:'Der KI-Lehrer ist vorübergehend nicht erreichbar. Bitte später erneut versuchen.'
+ unavailable:'Der KI-Lehrer ist vorübergehend nicht erreichbar. Bitte später erneut versuchen.',
+ provider_error:'Der kostenlose KI-Dienst hat einen Fehler gemeldet. Bitte später erneut versuchen.',
+ invalid_key:'Der Zugang zum KI-Dienst ist ungültig. Bitte den API-Schlüssel in Vercel prüfen.',
+ model_error:'Das gewählte kostenlose KI-Modell ist gerade nicht verfügbar. Bitte später erneut versuchen.'
 };
 function fileAsJpeg(file){
   return new Promise((resolve,reject)=>{
