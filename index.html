@@ -111,6 +111,34 @@ nav button span{font-size:21px;line-height:1.2}nav .on{color:var(--ac);backgroun
 .feature-illustration{height:66px;display:flex;align-items:center;margin-bottom:5px}.feature-illustration svg{width:74px;height:64px;display:block;filter:drop-shadow(0 5px 5px #1a315018)}.welcome-orbit{border:0;background:radial-gradient(circle,#ffffff14 0 54%,transparent 55%);width:170px;height:150px;right:2px;bottom:-5px}.welcome-orbit svg{width:100%;height:100%;overflow:visible}.feature-tile{overflow:hidden;position:relative}.feature-tile b{display:block}.feature-tile small{display:block}
 
 .photo-guide-art{display:flex;justify-content:center;align-items:center;padding:8px 0 12px}.photo-guide-art svg{width:100px;height:88px;filter:drop-shadow(0 6px 6px #1a315018)}
+
+/* Farbige Lernkarten: Regeln, Formeln und Beispiele */
+.lesson-section{--lesson-tone:#315bd6;--lesson-soft:#edf3ff;position:relative;margin:14px 0;padding:14px 15px 13px;border:1px solid color-mix(in srgb,var(--lesson-tone) 22%,var(--line));border-radius:17px;background:linear-gradient(145deg,var(--lesson-soft),var(--card) 78%);overflow:hidden}
+:root[data-theme=dark] .lesson-section{--lesson-soft:#202e45;background:linear-gradient(145deg,var(--lesson-soft),var(--card) 82%)}
+.lesson-section:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--lesson-tone)}
+.lesson-section h4{margin:0 0 9px;padding:0 0 7px;color:var(--lesson-tone);font-size:15px;border-bottom:1px solid color-mix(in srgb,var(--lesson-tone) 18%,transparent)}
+.lesson-section p:last-child{margin-bottom:2px}.lesson-section .fig{max-width:330px;margin:12px auto}
+.lesson-section.tone-rule{--lesson-tone:#16866e;--lesson-soft:#e8f7f2}
+.lesson-section.tone-example{--lesson-tone:#b7791f;--lesson-soft:#fff5df}
+.lesson-section.tone-warning{--lesson-tone:#c04b43;--lesson-soft:#fff0ed}
+.lesson-section.tone-formula{--lesson-tone:#6652c7;--lesson-soft:#f0edff}
+:root[data-theme=dark] .lesson-section.tone-rule{--lesson-soft:#183b35}
+:root[data-theme=dark] .lesson-section.tone-example{--lesson-soft:#3c3020}
+:root[data-theme=dark] .lesson-section.tone-warning{--lesson-soft:#402522}
+:root[data-theme=dark] .lesson-section.tone-formula{--lesson-soft:#2d2850}
+.formula-line{display:block!important;margin:10px 0!important;padding:11px 13px!important;border:1px solid #c9d6ff;border-radius:12px;background:#edf2ff;color:#203d8a;font-weight:750;line-height:1.55}
+:root[data-theme=dark] .formula-line{background:#263653;border-color:#405b8b;color:#e0e9ff}
+.rule-line{padding:9px 11px!important;border-radius:11px;background:#e8f7f2;color:#176b59}
+:root[data-theme=dark] .rule-line{background:#183b35;color:#a8e8d8}
+.text ul{padding-left:22px}.text li{padding:5px 7px;margin:3px 0;border-radius:9px}
+.text li::marker{color:var(--ac);font-weight:800}
+.text li.formula-line{list-style-position:inside}
+.text .box{display:inline-block;margin:3px 2px;padding:7px 11px;border:1px solid #c9d6ff;border-radius:10px;background:#edf2ff;color:#203d8a;font-size:1.04em;font-weight:800;white-space:normal}
+:root[data-theme=dark] .text .box{background:#263653;border-color:#405b8b;color:#e0e9ff}
+.text table.vf{margin:12px 0;border-radius:12px;overflow:hidden;background:var(--card)}
+.text table.vf th{background:#e9efff;color:#294aab}
+:root[data-theme=dark] .text table.vf th{background:#263653;color:#dce6ff}
+.text .fig{padding:10px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
 </style></head><body>
 <button class="theme" data-a="theme" aria-label="Hell/Dunkel">◐</button>
 <main id="main"></main><aside id="pwaBar" aria-live="polite"><span class="msg" id="pwaMsg">Mathe 9</span><button id="pwaAction" class="primary">Installieren</button><button id="pwaClose" aria-label="Schließen">×</button></aside>
@@ -1032,6 +1060,28 @@ stats(){
   <button class="link" data-a="reset">Fortschritt löschen</button>`);
 }
 };
+
+function enhanceLessonVisuals(){
+  document.querySelectorAll('.text').forEach(root=>{
+    if(root.dataset.visualized)return;
+    root.dataset.visualized='1';
+    const children=[...root.children];let section=null;
+    children.forEach(el=>{
+      if(el.tagName==='H4'){
+        section=document.createElement('section');
+        const h=el.textContent.toLowerCase();
+        section.className='lesson-section '+(/fehler|achtung|wichtig|nicht/.test(h)?'tone-warning':/beispiel|rechnung|muster/.test(h)?'tone-example':/formel|regel|satz|merke/.test(h)?'tone-formula':'tone-rule');
+        root.insertBefore(section,el);section.appendChild(el);
+      }else if(section){section.appendChild(el)}
+    });
+    root.querySelectorAll('p,li').forEach(el=>{
+      const t=el.textContent.trim();
+      if(t.length<190 && /(?:=|→|⇒|√|²|³|sin\s|cos\s|tan\s|∩|∪|\/)/i.test(t))el.classList.add('formula-line');
+      else if(/typischer fehler|niemals|nicht einfach|immer prüfen|achtung|wichtig:/i.test(t))el.classList.add('rule-line');
+    });
+  });
+}
+
 function learn(id,lang){
   const t=T(id);
   view(`<button class="link" data-a="${run?'back':'tab'}" data-t="learn">← ${run?'Zurück zur Übung':'Alle Themen'}</button><h2>${t.name}</h2>
@@ -1039,6 +1089,7 @@ function learn(id,lang){
   ${lang?LESSONS[id].map((l,i)=>`<details class="card text lesson" ${i?'':'open'}><summary>${i+1}. ${l.t}</summary>${l.h}<button class="wide" data-a="again" data-t="${id}" data-i="${i}">🧑‍🏫 Nicht verstanden? Anders erklären</button><div class="ai"></div></details>`).join(''):`<div class="card text">${t.kurz}</div>`}
   <div class="card"><h3>Musteraufgabe</h3><div id="ex"></div><button class="wide" data-a="ex" data-t="${id}">Neues Beispiel zeigen</button></div>
   ${run?'':`<button class="primary wide" data-a="practice" data-t="${id}">10 Aufgaben üben</button>`}`);
+  enhanceLessonVisuals();
   example(id);
 }
 function example(id){const q=makeQ(id,new Set());
