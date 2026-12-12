@@ -56,7 +56,7 @@ export default async function handler(req, res) {
       body: JSON.stringify({
         model: MODEL,
         messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...safeMessages],
-        max_completion_tokens: 1400,
+        max_completion_tokens: 2200,
         stream: false
       })
     });
