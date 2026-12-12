@@ -702,53 +702,99 @@ function makeExam(ids,minutes){
   return tasks.sort((x,y)=>TOPICS.findIndex(t=>t.id===x.topic)-TOPICS.findIndex(t=>t.id===y.topic));
 }
 
-// KI-Lehrer: nur in der Online-Version (Artifact) verfügbar
-let sample=null,limits=null,aiReady=false;
-const aiInit=(async()=>{try{if(window.claude){sample=await window.claude.use('sample');if(sample)limits=await sample.limits().catch(()=>null)}}catch(e){sample=null}aiReady=true})();
-const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-function md(s){ // sehr einfaches, sicheres Markdown
+// KI-Lehrer: unabhängige, kostenlose Groq-API über einen sicheren Vercel-Endpunkt
+const AI_API_BASE='https://mathe9-ai-safrani01.vercel.app';
+const AI_ENDPOINT=AI_API_BASE+'/api/chat';
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function md(s){
   let out='',list='';
   for(let l of esc(s).split('\n')){
     l=l.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
     let m,type='';
     if(m=l.match(/^\s*[-•*]\s+(.*)/))type='ul';else if(m=l.match(/^\s*\d+[.)]\s+(.*)/))type='ol';
     if(list&&list!==type){out+=`</${list}>`;list=''}
-    if(type){if(!list){out+=type==='ol'?`<ol start="${parseInt(l)||1}">`:'<ul>';list=type}out+=`<li>${m[1]}</li>`}
+    if(type){if(!list){out+=type==='ol'?'<ol>':'<ul>';list=type}out+=`<li>${m[1]}</li>`}
     else if(m=l.match(/^#{1,4}\s+(.*)/))out+=`<h4>${m[1]}</h4>`;
     else if(l.trim()&&l.trim()!=='---')out+=`<p>${l}</p>`;
   }
   return out+(list?`</${list}>`:'');
 }
-const RULES=lang=>`Du bist eine geduldige Mathematik-Lehrkraft. Dein Schüler besucht die 9. Klasse eines Gymnasiums in Bayern (LehrplanPLUS). Antworte immer auf Deutsch, in einfacher, freundlicher Sprache. Verwende nur Stoff, den er kennen kann. Schreibe Formeln mit normalen Zeichen (x², √, ·, :, ≠, α), niemals mit LaTeX oder Dollarzeichen. Keine Tabellen. Rechne sorgfältig und mache am Ende eine Probe, wenn möglich. Wenn etwas unleserlich ist oder fehlt, sage das und rate nicht. Bei Themen, die nichts mit Schule zu tun haben, lehne freundlich ab.`;
+const RULES=()=>`Du bist eine geduldige, fachlich sorgfältige Mathematiklehrkraft für einen Schüler der 9. Klasse am Gymnasium in Bayern (LehrplanPLUS). Antworte ausschließlich auf Deutsch, freundlich, motivierend und altersgerecht. Erkläre in klaren kleinen Schritten und verwende die in Klasse 9 üblichen Begriffe. Schreibe Formeln mit normalen Zeichen (x², √, ·, :, ≠, α), kein LaTeX und keine Tabellen. Rechne jede Zahl sorgfältig nach und prüfe das Ergebnis, wenn möglich. Unterscheide klar zwischen Angabe, Rechenweg und Ergebnis. Erfinde keine fehlenden Werte. Wenn ein Foto unscharf oder eine Angabe nicht lesbar ist, sage genau, was unklar ist, und bitte um ein besseres Foto. Verrate bei einer Bitte um einen Tipp nicht die vollständige Lösung. Beim Prüfen eines Lösungswegs benenne zuerst den ersten konkreten Fehler, erkläre warum er falsch ist und führe von dort korrekt weiter. Gib keine bloße Musterlösung ohne Erklärung. Bleibe bei Mathematik und schulischem Lernen; lehne andere Themen freundlich ab. Wenn eine vorherige Antwort möglicherweise falsch war, korrigiere sie offen.`;
 const MODES={
  explain:'Löse die Aufgabe und erkläre sie ausführlich: 1. Was ist gegeben und gesucht? 2. Welche Idee oder Regel braucht man und warum? 3. Jeden Rechenschritt einzeln mit Begründung. 4. Ergebnis und Probe. 5. Typischer Fehler. 6. Eine ähnliche Übungsaufgabe (ohne Lösung).',
- hint:'Verrate die Lösung NICHT. Erkläre kurz, worum es geht, gib einen ersten Tipp und stelle eine Frage, die zum nächsten Schritt führt.',
- check:'Das Foto zeigt eine Aufgabe mit dem Lösungsweg des Schülers. Korrigiere wie eine Lehrkraft: Was ist richtig? Wo genau ist der erste Fehler und warum? Wie geht es richtig weiter? Lobe ehrlich und übertreibe nicht.'};
-const ERR={rate_limited:'Gerade zu viele Anfragen oder das Nutzungslimit ist erreicht. Bitte später nochmal versuchen.',not_granted:'Die Nutzung von Claude wurde nicht erlaubt. Seite neu laden und „Erlauben“ wählen.',image_rejected:'Das Bild konnte nicht gelesen werden. Bitte ein anderes Foto (JPEG oder PNG) nehmen.',session_expired:'Bitte neu anmelden.',refused:'Diese Anfrage kann nicht beantwortet werden.',prompt_too_large:'Zu viel Text. Bitte „Neue Aufgabe“ wählen.'};
-// Ein Gespräch: turns ohne Regeln; Bilder werden bei jeder Rückfrage erneut mitgeschickt
+ hint:'Verrate die Lösung NICHT. Erkläre kurz, worum es geht, gib nur einen passenden ersten Tipp und stelle genau eine Frage, die zum nächsten Schritt führt. Warte danach auf die Antwort des Schülers.',
+ check:'Das Foto zeigt eine Aufgabe mit dem Lösungsweg des Schülers. Prüfe wie eine Lehrkraft: Was ist richtig? Wo genau liegt der erste Fehler und warum? Wie geht es von dort richtig weiter? Lobe ehrlich und konkret.'};
+const ERR={
+ missing_key:'Der KI-Lehrer ist noch nicht vollständig eingerichtet. Bitte später erneut versuchen.',
+ rate_limited:'Das kostenlose Nutzungslimit ist gerade erreicht. Es entstehen keine Kosten. Bitte später erneut versuchen.',
+ overloaded:'Der kostenlose KI-Dienst ist gerade stark ausgelastet. Bitte in einigen Minuten erneut versuchen.',
+ image_rejected:'Das Bild konnte nicht verarbeitet werden. Bitte ein klares Foto oder ein anderes Bild verwenden.',
+ prompt_too_large:'Die Unterhaltung ist zu lang. Bitte mit „Neue Aufgabe“ neu beginnen.',
+ unavailable:'Der KI-Lehrer ist vorübergehend nicht erreichbar. Bitte später erneut versuchen.'
+};
+function fileAsJpeg(file){
+  return new Promise((resolve,reject)=>{
+    const img=new Image(),url=URL.createObjectURL(file);
+    img.onload=()=>{
+      try{
+        const scale=Math.min(1,1500/Math.max(img.naturalWidth,img.naturalHeight));
+        const canvas=document.createElement('canvas');
+        canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
+        canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+        canvas.getContext('2d',{alpha:false}).drawImage(img,0,0,canvas.width,canvas.height);
+        resolve(canvas.toDataURL('image/jpeg',0.76));
+      }catch(e){reject(e)}finally{URL.revokeObjectURL(url)}
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('image'))};
+    img.src=url;
+  });
+}
 function chat(box,lang,images){
-  const turns=[];let ctl=null;
-  box.innerHTML=`<div class="msgs"></div><button class="stop wide" hidden>Stopp</button><div class="follow" hidden><textarea rows="2" placeholder="Rückfrage, z. B. „Erkläre Schritt 2 einfacher“"></textarea><button class="primary wide">Nachfragen</button></div>`;
+  const turns=[];let ctl=null,locked=false;
+  box.innerHTML=`<div class="msgs"></div><button class="stop wide" hidden>Stopp</button><div class="follow" hidden><textarea rows="2" placeholder="Rückfrage, z. B. „Erkläre Schritt 2 einfacher“"></textarea><button class="primary wide">Nachfragen</button></div><p class="muted ai-status">Kostenloser KI-Lehrer · keine kostenpflichtige Nutzung</p>`;
   const msgs=box.querySelector('.msgs'),stop=box.querySelector('.stop'),follow=box.querySelector('.follow'),ta=follow.querySelector('textarea');
   stop.onclick=()=>ctl&&ctl.abort();
+  let imageParts=null;
   async function send(prompt,shown){
+    if(locked||!prompt.trim())return;
+    locked=true;
     if(shown)msgs.insertAdjacentHTML('beforeend',`<div class="me">${esc(shown)}</div>`);
-    const el=document.createElement('div');el.className='card text';el.textContent='Der Lehrer denkt nach … (kann bis zu einer Minute dauern)';msgs.appendChild(el);
-    turns.push({role:'user',content:prompt});ctl=new AbortController();stop.hidden=false;follow.hidden=true;
-    const opts={signal:ctl.signal,cache:false,onText:({text})=>{el.innerHTML=md(text)}};
-    if(images&&images.length){opts.images=images;opts.modelTier='complex'}
-    try{const r=await sample([{role:'user',content:RULES(lang)},...turns],opts);el.innerHTML=md(r.text)+(r.truncated?'<p class="muted">(gekürzt)</p>':'');turns.push({role:'assistant',content:r.text})}
-    catch(e){turns.pop();el.innerHTML=(e.text?md(e.text):'')+(e.code==='cancelled'?'<p class="muted">Abgebrochen.</p>':`<p class="bad">${ERR[e.code]||'Das hat nicht geklappt. Bitte nochmal versuchen.'}</p>`)}
-    stop.hidden=true;follow.hidden=false;
+    const el=document.createElement('div');el.className='card text';el.textContent='Der Lehrer denkt nach …';msgs.appendChild(el);
+    const status=box.querySelector('.ai-status');
+    if(images&&images.length&&!imageParts){
+      try{imageParts=await Promise.all(images.slice(0,3).map(fileAsJpeg))}
+      catch(e){el.innerHTML='<p class="bad">Das Foto konnte nicht vorbereitet werden. Bitte erneut auswählen.</p>';locked=false;return}
+    }
+    const content=imageParts&&imageParts.length
+      ?[{type:'text',text:prompt},...imageParts.map(url=>({type:'image_url',image_url:{url}}))]
+      :prompt;
+    turns.push({role:'user',content});
+    ctl=new AbortController();stop.hidden=false;follow.hidden=true;
+    try{
+      const response=await fetch(AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:turns}),signal:ctl.signal});
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok){
+        const code=response.status===429?'rate_limited':(data.code||'unavailable');
+        throw Object.assign(new Error(code),{code});
+      }
+      const answer=String(data.reply||'').trim();
+      if(!answer)throw new Error('unavailable');
+      el.innerHTML=md(answer);turns.push({role:'assistant',content:answer});
+      if(status)status.textContent='Kostenloser KI-Lehrer · keine kostenpflichtige Nutzung';
+    }catch(e){
+      turns.pop();
+      if(e.name==='AbortError')el.innerHTML='<p class="muted">Abgebrochen.</p>';
+      else el.innerHTML=`<p class="bad">${ERR[e.code]||ERR.unavailable}</p>`;
+      if(status&&e.code==='rate_limited')status.textContent='Kostenloses Tageslimit erreicht · keine Kosten';
+    }finally{
+      stop.hidden=true;follow.hidden=false;locked=false;ctl=null;
+    }
   }
   follow.querySelector('button').onclick=()=>{const v=ta.value.trim();if(v){ta.value='';send(v,v)}};
   return send;
 }
-const NOAI='<p class="muted">Der KI-Lehrer funktioniert nur in der Online-Version der App auf claude.ai (mit angemeldetem Konto).</p>';
-async function askInline(box,prompt){
-  await aiInit;if(!sample){box.innerHTML=NOAI;return}
-  chat(box,S.lang||'de')(prompt);
-}
+const NOAI='<p class="muted">Der kostenlose KI-Lehrer ist vorübergehend nicht verfügbar. Bitte später erneut versuchen.</p>';
+async function askInline(box,prompt){chat(box,'de')(prompt)}
 
 const KEY='mathe9_by_v1';
 let S={goal:18,stats:{},days:{},wrong:[],daily:null,theme:''};
@@ -906,8 +952,7 @@ function grade(){
 }
 PAGES.photo=async()=>{
   view('<h2>Foto-Hilfe</h2><p class="muted">Wird geladen …</p>');
-  await aiInit;if(tab!=='photo'||run)return;
-  if(!sample||!limits||!limits.images){view('<h2>Foto-Hilfe</h2><div class="card">'+NOAI+'</div>');return}
+  if(tab!=='photo'||run)return;
   photos=[];
   view(`<h2>Foto-Hilfe</h2><div class="card"><p>Fotografiere die Aufgabe, die du nicht lösen kannst. Achte auf gutes Licht und darauf, dass alles lesbar ist. Keine Namen mit fotografieren.</p>
   <div class="row"><label class="btn grow">📷 Kamera<input type="file" accept="image/*" capture="environment" hidden></label><label class="btn grow">🖼 Galerie<input type="file" accept="image/*" multiple hidden></label></div>
@@ -916,7 +961,7 @@ PAGES.photo=async()=>{
   
   <textarea id="note" rows="2" placeholder="Optional: z. B. „Nur Aufgabe 3b“"></textarea>
   <button class="primary wide" data-a="solve">Lösung erklären</button></div><div id="chat"></div>`);
-  document.querySelectorAll('input[type=file]').forEach(i=>i.onchange=()=>{photos=photos.concat([...i.files]).slice(-limits.images.maxCount);i.value='';thumbs()});
+  document.querySelectorAll('input[type=file]').forEach(i=>i.onchange=()=>{photos=photos.concat([...i.files]).slice(-3);i.value='';thumbs()});
 };
 function thumbs(){const t=$('#thumbs');t.innerHTML='';photos.forEach((f,i)=>{const b=document.createElement('button');b.className='thumb';b.dataset.a='rm';b.dataset.i=i;b.setAttribute('aria-label','Foto entfernen');const im=document.createElement('img');im.src=URL.createObjectURL(f);im.alt='Foto '+(i+1);b.append(im,'✕');t.append(b)})}
 const plain=h=>{const d=document.createElement('div');d.innerHTML=h.replace(/<sup>(.*?)<\/sup>/g,'^($1)').replace(/<\/(p|li|h4|div|tr)>|<br>/g,'\n$&');return d.textContent};
