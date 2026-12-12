@@ -782,7 +782,23 @@ function chat(box,lang,images){
       }
       const answer=String(data.reply||'').trim();
       if(!answer)throw new Error('unavailable');
-      el.innerHTML=md(answer);turns.push({role:'assistant',content:answer});
+      el.innerHTML=md(answer);
+      const copyBtn=document.createElement('button');
+      copyBtn.type='button';copyBtn.className='wide copy-answer';copyBtn.textContent='📋 Antwort kopieren';
+      copyBtn.addEventListener('click',async()=>{
+        try{
+          if(navigator.clipboard&&navigator.clipboard.writeText){
+            await navigator.clipboard.writeText(answer);
+          }else{
+            const field=document.createElement('textarea');field.value=answer;field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();
+            const copied=document.execCommand('copy');field.remove();if(!copied)throw new Error('copy_failed');
+          }
+          copyBtn.textContent='✓ Kopiert!';copyBtn.disabled=true;
+          setTimeout(()=>{copyBtn.textContent='📋 Antwort kopieren';copyBtn.disabled=false},1800);
+        }catch(e){copyBtn.textContent='Kopieren nicht möglich';setTimeout(()=>{copyBtn.textContent='📋 Antwort kopieren'},2200)}
+      });
+      el.appendChild(copyBtn);
+      turns.push({role:'assistant',content:answer});
       if(status)status.textContent='Kostenloser KI-Lehrer · keine kostenpflichtige Nutzung';
     }catch(e){
       turns.pop();
