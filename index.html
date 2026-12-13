@@ -820,6 +820,19 @@ sinkos:[
  Z(`Anderer Winkel mit demselben Kosinus?`,360-w,2,'360° − α'),
  Z(`Kleinerer Winkel β mit sin β = −sin ${w}°?`,180+w,3,'III. Quadrant: 180° + α')])}]
 };
+function makeQuadraticExam(){
+  // Vollständiger Kompetenz-Check passend zu den fünf abgebildeten Lehrplanzielen.
+  // Zwei Aufgaben zu Funktionen, zwei zu Gleichungen und eine zur Anwendung.
+  const tasks=[
+    EXAM.qfunk[0](),
+    EXAM.qfunk[1](),
+    EXAM.qgl[0](),
+    EXAM.qgl[1](),
+    EXAM.anw[0]()
+  ];
+  tasks.forEach(t=>t.topic=t.title==='Parabel durch drei Punkte'?'anw':t.title==='Gleichungen lösen'||t.title==='Sachaufgabe'?'qgl':'qfunk');
+  return tasks;
+}
 function makeExam(ids,minutes){
   const max={30:3,45:4,60:6}[minutes],used={};
   const ts=shuffle([...ids]),tasks=[];
@@ -1138,31 +1151,40 @@ function example(id){const q=makeQ(id,new Set());
 let exam=null,timer=null,photos=[],pmode='explain';
 PAGES.probe=()=>{
   if(exam)return showExam();
-  view(`<h2>Probe-Schulaufgabe</h2><div class="card"><h3>1. Welche Themen kommen dran?</h3>${TOPICS.map(t=>`<label class="chk"><input type="checkbox" value="${t.id}"> ${t.nr} ${t.name}</label>`).join('')}</div>
+  view(`<h2>Probe-Schulaufgabe</h2>
+  <div class="card"><span class="tag">GEZIELTE VORBEREITUNG</span><h3>Quadratische Funktionen & Gleichungen</h3>
+  <p>Der vollständige Kompetenz-Check zu den fünf Lernzielen: allgemeine Form und Koeffizienten, Parabeln und Verschiebungen, quadratische Ergänzung, Streckung und Spiegelung, Diskriminante, Lösungsformel und Sachaufgaben.</p>
+  <p class="muted">5 größere Aufgaben mit Teilaufgaben · 60 Minuten · mit Punkteauswertung und Erklärungen.</p>
+  <button class="primary wide" data-a="quadexam">Quadratik-Kompetenztest starten</button></div>
+  <div class="card"><h3>Gemischte Schulaufgabe</h3><p class="muted">Wähle die Themen für eine individuelle Schulaufgabe. Du kannst alle Themen auf einmal markieren.</p>
+  <button class="wide" data-a="alltopics">Alle Themen auswählen</button>
+  <div class="part"><h3>1. Welche Themen kommen dran?</h3>${TOPICS.map(t=>`<label class="chk"><input type="checkbox" value="${t.id}"> ${t.nr} ${t.name}</label>`).join('')}</div></div>
   <div class="card"><h3>2. Wie viel Zeit?</h3><div class="seg">${[30,45,60].map(n=>`<button class="${n===45?'on':''}" data-a="min" data-n="${n}">${n} Min.</button>`).join('')}</div>
   <p class="muted">Aufgaben mit Teilaufgaben und Punkten (BE) wie in einer Schulaufgabe. Lösungen und Note gibt es erst nach der Abgabe. Nimm Papier, Stift und Taschenrechner (DEG).</p>
   <button class="primary wide" data-a="exam">Schulaufgabe starten</button></div>`);
 };
 const clock=()=>{if(!exam||exam.done)return;const s=Math.round((exam.end-Date.now())/1000),el=$('#clock');if(el){const a=Math.abs(s);el.textContent=(s<0?'Zeit um! +':'⏱ ')+Math.floor(a/60)+':'+String(a%60).padStart(2,'0');el.classList.toggle('bad',s<0)}};
 function showExam(){
-  view(`<div class="row between"><button class="link" data-a="examquit">✕ Abbrechen</button><b id="clock"></b></div><h2>Schulaufgabe Mathematik</h2>
+  view(`<div class="row between"><button class="link" data-a="examquit">✕ Abbrechen</button><b id="clock"></b></div><h2>${exam.title||"Schulaufgabe Mathematik"}</h2>
   ${exam.tasks.map((t,i)=>`<div class="card"><div class="tag">Aufgabe ${i+1} · ${T(t.topic).name} · ${t.parts.reduce((a,p)=>a+p.be,0)} BE</div><h3>${t.title}</h3><p>${t.text}</p>
   ${t.parts.map((p,j)=>`<div class="part" id="p${i}_${j}"><p><b>${'abcde'[j]})</b> ${p.q} <small>(${p.be} BE)</small></p>${p.type==='mc'?`<select><option value="">– wählen –</option>${p.opts.map(o=>`<option>${o}</option>`).join('')}</select>`:`<div class="row"><input autocomplete="off" placeholder="Ergebnis"><span>${p.unit}</span></div>`}<div class="res"></div></div>`).join('')}</div>`).join('')}
   <button class="primary wide" data-a="submit">Abgeben und korrigieren</button><div id="grade"></div>`);
   clock();clearInterval(timer);timer=setInterval(clock,1000);
 }
 function grade(){
-  clearInterval(timer);exam.done=true;let got=0,max=0;
+  clearInterval(timer);exam.done=true;let got=0,max=0;const byTopic={};
   exam.tasks.forEach((t,i)=>t.parts.forEach((p,j)=>{
     const d=$(`#p${i}_${j}`),f=d.querySelector('input,select'),v=f.value.trim();
     const ok=p.type==='mc'?v===p.ans:Math.abs(parse(v)-p.ans)<=p.tol;
     f.disabled=true;max+=p.be;if(ok)got+=p.be;
+    const topic=byTopic[t.topic]||(byTopic[t.topic]={got:0,max:0});topic.max+=p.be;if(ok)topic.got+=p.be;
     record({topic:t.topic,q:t.text+'<br>'+p.q,type:p.type,opts:p.opts,ans:p.ans,tol:p.tol,unit:p.unit,sol:p.sol,tip:'Lies die Angabe genau.'},ok,false);
     d.querySelector('.res').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'✓ '+p.be+' BE':'✗ 0 BE · richtig: '+(p.type==='mc'?p.ans:de(p.ans,3)+' '+p.unit)}</b><p>${p.sol}</p></div>`;
   }));
   const q=got/max,n=q>=.85?1:q>=.7?2:q>=.55?3:q>=.4?4:q>=.2?5:6;
   $('[data-a=submit]').remove();
-  $('#grade').innerHTML=`<div class="card center"><div class="big">Note ${n}</div><p><b>${got} von ${max} BE</b> (${Math.round(q*100)} %)</p><p class="muted">Ungefährer Schlüssel; jede Lehrkraft legt ihren eigenen fest. Hier zählt nur das Ergebnis, in der Schule auch der Rechenweg.</p><button class="primary wide" data-a="newexam">Neue Schulaufgabe</button></div>`;
+  const breakdown=Object.entries(byTopic).map(([id,v])=>`<div class="st"><span>${T(id).name}</span><b>${v.got}/${v.max} BE · ${Math.round(100*v.got/v.max)} %</b><div class="bar"><i class="${v.got/v.max<.5?'low':''}" style="width:${100*v.got/v.max}%"></i></div></div>`).join('');
+  $('#grade').innerHTML=`<div class="card"><div class="center"><div class="big">Note ${n}</div><p><b>${got} von ${max} BE</b> (${Math.round(q*100)} %)</p><p class="muted">Ungefährer Schlüssel; jede Lehrkraft legt ihren eigenen fest. Hier zählt nur das Ergebnis, in der Schule auch der Rechenweg.</p></div><h3>Auswertung nach Themen</h3>${breakdown}<button class="primary wide" data-a="newexam">Neue Schulaufgabe</button></div>`;
   $('#grade').scrollIntoView({behavior:'smooth'});
 }
 PAGES.photo=async()=>{
@@ -1191,7 +1213,9 @@ document.addEventListener('click',e=>{
   else if(a==='goal'){S.goal=+b.dataset.n;save();go('home')}
   else if(a==='daily'){let d=S.daily;if(!d||d.date!==dstr()||d.pos>=d.list.length){d=S.daily={date:dstr(),list:makeSet(S.goal,TOPICS.map(t=>t.id)),pos:0,right:0};save()}start(d.list,'Heute','daily',d.pos,d.right)}
   else if(a==='min'){setOn(b)}
-  else if(a==='exam'){const ids=[...document.querySelectorAll('.chk input:checked')].map(i=>i.value);if(!ids.length){b.textContent='Bitte erst Themen ankreuzen';return}const m=+$('[data-a=min].on').dataset.n;exam={tasks:makeExam(ids,m),end:Date.now()+m*60000,done:false};showExam()}
+  else if(a==='alltopics'){document.querySelectorAll('.chk input').forEach(i=>i.checked=true);b.textContent='Alle Themen sind ausgewählt ✓'}
+  else if(a==='quadexam'){exam={title:'Quadratik-Kompetenztest',tasks:makeQuadraticExam(),end:Date.now()+60*60000,done:false};showExam()}
+  else if(a==='exam'){const ids=[...document.querySelectorAll('.chk input:checked')].map(i=>i.value);if(!ids.length){b.textContent='Bitte erst Themen ankreuzen';return}const m=+$('[data-a=min].on').dataset.n;exam={title:'Gemischte Schulaufgabe Mathematik',tasks:makeExam(ids,m),end:Date.now()+m*60000,done:false};showExam()}
   else if(a==='submit'){const empty=[...document.querySelectorAll('.part input,.part select')].filter(f=>!f.value).length;if(empty&&!b.dataset.sure){b.dataset.sure=1;b.textContent=empty+' Felder leer. Trotzdem abgeben?';return}grade()}
   else if(a==='newexam'){exam=null;go('probe')}
   else if(a==='examquit'){if(!exam.done&&!b.dataset.sure){b.dataset.sure=1;b.textContent='Wirklich abbrechen?';return}exam=null;clearInterval(timer);go('probe')}
