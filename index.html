@@ -1244,32 +1244,40 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='in')$
 if(S.theme)document.documentElement.dataset.theme=S.theme;
 go('home');
 </script><script>
-(()=> {
- const bar=document.getElementById('pwaBar'), msg=document.getElementById('pwaMsg'), action=document.getElementById('pwaAction'), close=document.getElementById('pwaClose');
- let installPrompt=null, reg=null;
+(()=>{
+ const bar=document.getElementById('pwaBar'),msg=document.getElementById('pwaMsg'),action=document.getElementById('pwaAction'),close=document.getElementById('pwaClose');
+ let installPrompt=null,reg=null,refreshing=false;
  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
- const standalone=()=>window.matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
+ const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
  const show=(text,label,fn)=>{msg.textContent=text;action.textContent=label;action.onclick=fn;bar.classList.add('show')};
  close.onclick=()=>bar.classList.remove('show');
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;if(!standalone())show('Mathe 9 auf dem Startbildschirm installieren.','Installieren',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;bar.classList.remove('show')})});
  window.addEventListener('appinstalled',()=>{installPrompt=null;bar.classList.remove('show')});
  if(ios&&!standalone())show('Auf dem iPhone: Teilen antippen und „Zum Home-Bildschirm“ wählen.','So geht’s',()=>alert('1. In Safari diese Seite öffnen.\n2. Unten auf „Teilen“ tippen.\n3. „Zum Home-Bildschirm“ wählen.\n4. Mit „Hinzufügen“ bestätigen.'));
- if('serviceWorker' in navigator){
-   const hadController=!!navigator.serviceWorker.controller;
-   navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(async registration=>{
-     reg=registration;
-     if(registration.waiting&&hadController)show('Eine neue Version von Mathe 9 ist bereit.','Jetzt aktualisieren',()=>registration.waiting.postMessage({type:'SKIP_WAITING'}));
-     try{await registration.update()}catch(e){}
-     registration.addEventListener('updatefound',()=>{
-       const worker=registration.installing;if(!worker)return;
-       worker.addEventListener('statechange',()=>{
-         if(worker.state==='installed'&&navigator.serviceWorker.controller)show('Eine neue Version von Mathe 9 ist bereit.','Jetzt aktualisieren',()=>worker.postMessage({type:'SKIP_WAITING'}));
-       });
+ if(!('serviceWorker' in navigator))return;
+ const reloadOnce=()=>{if(refreshing)return;refreshing=true;location.reload()};
+ navigator.serviceWorker.addEventListener('controllerchange',reloadOnce);
+ const activateWaiting=registration=>{if(registration.waiting)registration.waiting.postMessage({type:'SKIP_WAITING'})};
+ const checkForUpdate=async()=>{
+   if(!reg||!navigator.onLine)return;
+   try{await reg.update();activateWaiting(reg)}catch(e){}
+ };
+ navigator.serviceWorker.register('./sw.js?v=10',{scope:'./',updateViaCache:'none'}).then(async registration=>{
+   reg=registration;
+   activateWaiting(registration);
+   registration.addEventListener('updatefound',()=>{
+     const worker=registration.installing;if(!worker)return;
+     worker.addEventListener('statechange',()=>{
+       if(worker.state==='installed'&&navigator.serviceWorker.controller)activateWaiting(registration);
      });
-   }).catch(()=>{});
-   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController&&!window.__mathe9Reloaded){window.__mathe9Reloaded=true;location.reload()}});
-   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&reg)reg.update().catch(()=>{})});
-   window.addEventListener('pageshow',()=>{if(reg)reg.update().catch(()=>{})});
- }
+   });
+   await checkForUpdate();
+   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkForUpdate()});
+   window.addEventListener('pageshow',checkForUpdate);
+   window.addEventListener('focus',checkForUpdate);
+   window.addEventListener('online',checkForUpdate);
+   // iOS PWAs are often suspended in the background; check again when resumed and periodically while open.
+   window.setInterval(checkForUpdate,30*60*1000);
+ }).catch(()=>{});
 })();
 </script></body></html>
