@@ -102,6 +102,18 @@ nav button span{font-size:21px;line-height:1.2}nav .on{color:var(--ac);backgroun
 .card{border-radius:19px;box-shadow:0 5px 18px #1a315008}
 .primary{border-radius:13px}
 .topic{border-radius:15px;padding:13px;background:var(--card);border:1px solid var(--line)}
+.topic-search-card{margin:14px 0 18px;padding:15px;border:1px solid var(--line);border-radius:19px;background:var(--card);box-shadow:0 5px 18px #1a315008}
+.topic-search-title{display:flex;align-items:center;gap:8px;margin:0 0 9px;font-size:14px;font-weight:800;color:var(--tx)}
+.topic-search-field{display:flex;align-items:center;gap:9px;padding:0 12px;border:1px solid var(--line);border-radius:13px;background:var(--bg)}
+.topic-search-field>span{font-size:20px;color:var(--ac)}
+.topic-search-field input{width:100%;min-height:48px;border:0!important;outline:none!important;box-shadow:none!important;background:transparent!important;font-size:16px!important;padding:9px 0!important}
+.topic-search-hint{margin:8px 2px 0;font-size:11px;color:var(--mu)}
+.topic-search-results{margin-top:8px}
+.topic-search-results:empty{display:none}
+.topic-search-results .topic{margin:7px 0}
+.topic-search-results .topic small{line-height:1.4}
+.topic-search-count{font-size:11px;color:var(--mu);margin:8px 2px 5px}
+.topic-search-empty{padding:12px;border-radius:12px;background:var(--bg);color:var(--mu);font-size:13px}
 @media(max-width:380px){#main{padding-left:12px;padding-right:12px}.welcome{padding:20px 17px}.feature-tile{padding:12px;min-height:130px}.stats-strip span{font-size:9px}.class-pill{font-size:9px}}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
 
@@ -1067,6 +1079,37 @@ function result(){
 function streak(){let n=0;for(let i=0;i<3650;i++){const d=S.days[addDays(-i)];if(d&&d.n)n++;else if(i>0)break}return n}
 const due=()=>S.wrong.filter(w=>w.due<=dstr());
 
+
+function normalizeTopicSearch(value){
+  return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss').toLocaleLowerCase('de').trim();
+}
+function topicSearchResults(query){
+  const q=normalizeTopicSearch(query);
+  if(!q)return '<p class="topic-search-hint">Gib einen Begriff ein, z. B. „Pythagoras“ oder „Quadratische Funktionen“.</p>';
+  const words=q.split(/\s+/).filter(Boolean);
+  const matches=TOPICS.map(t=>{
+    const lessons=LESSONS[t.id]||[];
+    const topicText=normalizeTopicSearch(t.nr+' '+t.name+' '+plain(t.kurz));
+    const lessonIndex=lessons.findIndex(l=>{
+      const text=normalizeTopicSearch(l.t+' '+plain(l.h));
+      return words.every(w=>text.includes(w));
+    });
+    const allText=topicText+' '+lessons.map(l=>normalizeTopicSearch(l.t+' '+plain(l.h))).join(' ');
+    if(!words.every(w=>allText.includes(w)))return null;
+    const titleText=normalizeTopicSearch(t.name);
+    const lessonTitle=lessonIndex>=0?normalizeTopicSearch(lessons[lessonIndex].t):'';
+    const rank=titleText.includes(q)?0:lessonTitle.includes(q)?1:topicText.includes(q)?2:3;
+    return {t,lessonIndex,rank,lesson:lessonIndex>=0?lessons[lessonIndex].t:''};
+  }).filter(Boolean).sort((a,b)=>a.rank-b.rank||a.t.nr.localeCompare(b.t.nr,'de'));
+  if(!matches.length)return '<div class="topic-search-empty">Keine passenden Themen gefunden. Versuche einen anderen Suchbegriff.</div>';
+  return '<div class="topic-search-count">'+matches.length+' passendes Thema / passende Themen gefunden</div>'+matches.map(({t,lessonIndex,lesson})=>
+    '<button class="topic search-result" data-a="learn" data-t="'+t.id+'" '+(lessonIndex>=0?'data-i="'+lessonIndex+'"':'')+'><span class="ic">'+t.icon+'</span><span class="grow"><b>'+t.nr+' · '+t.name+'</b><small>'+(lesson?'Passender Abschnitt: '+lesson:'Zum Lernbereich')+'</small></span>›</button>'
+  ).join('');
+}
+function topicSearchBox(id){
+  return '<section class="topic-search-card"><label class="topic-search-title" for="'+id+'"><span>🔎</span> Thema direkt finden</label><div class="topic-search-field"><span aria-hidden="true">⌕</span><input id="'+id+'" type="search" data-topic-search data-results="'+id+'Results" placeholder="Thema oder Unterthema suchen …" autocomplete="off" aria-label="Mathematikthema suchen"></div><div class="topic-search-results" id="'+id+'Results" aria-live="polite"></div></section>';
+}
+
 const PAGES={
 home(){
   const d=S.daily&&S.daily.date===dstr()?S.daily:null;
@@ -1074,6 +1117,7 @@ home(){
   const today=(S.days[dstr()]||{}).n||0;
   view(`<div class="home-top"><div class="brand-mark">∑</div><div class="brand-copy"><b>MATHE 9</b><small>DEIN LERNBEGLEITER · BAYERN</small></div><span class="class-pill">KLASSE 9</span></div>
   <section class="welcome"><div class="welcome-kicker">SCHÖN, DASS DU DA BIST ✨</div><h1>Mathe verstehen.<br><em>Selbstvertrauen</em> gewinnen.</h1><p>In deinem Tempo. Schritt für Schritt.</p><div class="welcome-orbit">${appArt.hero}</div></section>
+  ${topicSearchBox("homeTopicSearch")}
   <section class="daily-card"><div class="daily-head"><div><span class="eyebrow">DEIN TAGESZIEL</span><h2>${done?'Stark gemacht!':d&&d.pos?'Weiter so!':'Eine kleine Runde?'} </h2></div><span class="daily-symbol">✦</span></div>
   <p class="muted">${done?`Geschafft · ${d.right} von ${d.list.length} richtig.`:d&&d.pos?`Du bist bei Aufgabe ${d.pos+1} von ${d.list.length}.`:'Gemischte Aufgaben, passend zu deinem Lernstand.'}</p>
   ${d&&!done?'':`<div class="goal-picker"><span>Wie viele Aufgaben?</span><div class="seg">${[10,15,18,20].map(n=>`<button class="${S.goal===n?'on':''}" data-a="goal" data-n="${n}">${n}</button>`).join('')}</div></div>`}
@@ -1091,7 +1135,7 @@ home(){
   <p class="home-foot">Jeder Rechenschritt bringt dich weiter. 💙</p>`);
 },
 learn(){
-  view(`<h2>Themen</h2>${TOPICS.map(t=>`<button class="topic" data-a="learn" data-t="${t.id}"><span class="ic">${t.icon}</span><span class="grow"><b>${t.name}</b><small>Lernbereich ${t.nr}${pct(t.id)!==null?' · '+pct(t.id)+' % richtig':''}</small></span>›</button>`).join('')}`);
+  view(`<h2>Themen</h2>${topicSearchBox("learnTopicSearch")}${TOPICS.map(t=>`<button class="topic" data-a="learn" data-t="${t.id}"><span class="ic">${t.icon}</span><span class="grow"><b>${t.name}</b><small>Lernbereich ${t.nr}${pct(t.id)!==null?' · '+pct(t.id)+' % richtig':''}</small></span>›</button>`).join('')}`);
 },
 review(){
   const n=due().length;
@@ -1136,11 +1180,11 @@ function enhanceLessonVisuals(){
   });
 }
 
-function learn(id,lang){
+function learn(id,lang,openLesson=null){
   const t=T(id);
   view(`<button class="link" data-a="${run?'back':'tab'}" data-t="learn">← ${run?'Zurück zur Übung':'Alle Themen'}</button><h2>${t.name}</h2>
   <div class="seg"><button class="${lang?'':'on'}" data-a="mode" data-t="${id}" data-l="0">Kurz</button><button class="${lang?'on':''}" data-a="mode" data-t="${id}" data-l="1">Ausführlich</button></div>
-  ${lang?LESSONS[id].map((l,i)=>`<details class="card text lesson" ${i?'':'open'}><summary>${i+1}. ${l.t}</summary>${l.h}<button class="wide" data-a="again" data-t="${id}" data-i="${i}">🧑‍🏫 Nicht verstanden? Anders erklären</button><div class="ai"></div></details>`).join(''):`<div class="card text">${t.kurz}</div>`}
+  ${lang?LESSONS[id].map((l,i)=>`<details class="card text lesson" ${i===openLesson|| (openLesson===null&&i===0)?'open':''}><summary>${i+1}. ${l.t}</summary>${l.h}<button class="wide" data-a="again" data-t="${id}" data-i="${i}">🧑‍🏫 Nicht verstanden? Anders erklären</button><div class="ai"></div></details>`).join(''):`<div class="card text">${t.kurz}</div>`}
   <div class="card"><h3>Musteraufgabe</h3><div id="ex"></div><button class="wide" data-a="ex" data-t="${id}">Neues Beispiel zeigen</button></div>
   ${run?'':`<button class="primary wide" data-a="practice" data-t="${id}">10 Aufgaben üben</button>`}`);
   enhanceLessonVisuals();
@@ -1207,6 +1251,11 @@ const plain=h=>{const d=document.createElement('div');d.innerHTML=h.replace(/<su
 let tab='home';
 function go(t){if(exam&&exam.done)exam=null;tab=t;run=null;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));PAGES[t]()}
 function setOn(b){b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}
+document.addEventListener('input',e=>{
+  const input=e.target.closest('[data-topic-search]');if(!input)return;
+  const results=document.getElementById(input.dataset.results);
+  if(results)results.innerHTML=topicSearchResults(input.value);
+});
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,t=b.dataset.t;
   if(a==='tab')go(t);
@@ -1233,7 +1282,7 @@ document.addEventListener('click',e=>{
   else if(a==='skip')finishQ(false);
   else if(a==='next'){run.pos++;run.pos<run.list.length?showQ():result()}
   else if(a==='quit')go('home');
-  else if(a==='learn')learn(t,true)
+  else if(a==='learn')learn(t,true,b.dataset.i===undefined?null:Number(b.dataset.i))
   else if(a==='mode')learn(t,b.dataset.l==='1');
   else if(a==='back'){run.pos++;run.pos<run.list.length?showQ():result()}
   else if(a==='ex')example(t);
