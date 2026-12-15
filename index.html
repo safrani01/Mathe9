@@ -194,6 +194,43 @@ function typesetMath(root) {
 }
 </script>
 <script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script>
+/* Apply math rendering to every dynamically inserted lesson, exercise, solution and AI reply. */
+(function(){
+  function hasMath(el){
+    if(!el || el.nodeType!==1 || el.closest('mjx-container,[data-math-typeset]')) return false;
+    const t=el.textContent||'';
+    return /\\$\\$[\\s\\S]+?\\$\\$|(?<!\\$)\\$(?!\\$)[^\\n$]+?\\$(?!\\$)|\\\\\\(|\\\\\\[/.test(t);
+  }
+  function render(el){
+    if(!hasMath(el)) return;
+    el.setAttribute('data-math-typeset','pending');
+    const run=(n)=>{
+      if(window.MathJax && MathJax.typesetPromise){
+        MathJax.typesetPromise([el]).then(()=>el.setAttribute('data-math-typeset','done')).catch(()=>el.removeAttribute('data-math-typeset'));
+      } else if(n<100 && document.documentElement.contains(el)){
+        setTimeout(()=>run(n+1),100);
+      } else {
+        el.removeAttribute('data-math-typeset');
+      }
+    };
+    run(0);
+  }
+  const start=()=> {
+    const observer=new MutationObserver(records=>{
+      for(const record of records) for(const node of record.addedNodes){
+        if(node.nodeType!==1 || node.closest('mjx-container,[data-math-typeset]')) continue;
+        render(node);
+        if(node.querySelectorAll) node.querySelectorAll('*').forEach(child=>{ if(hasMath(child)) render(child); });
+      }
+    });
+    observer.observe(document.body,{childList:true,subtree:true});
+    const main=document.getElementById('main');
+    if(main) render(main);
+  };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true}); else start();
+})();
+</script>
 <script>// Themen nach LehrplanPLUS Gymnasium Bayern, Mathematik Jgst. 9
 const fig = (inner) => '<svg viewBox="0 0 320 180" class="fig" role="img">' + inner + '</svg>';
 const appArt={
