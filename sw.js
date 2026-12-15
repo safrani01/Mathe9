@@ -1,4 +1,4 @@
-const VERSION='mathe9-v12';
+const VERSION='mathe9-v13';
 const BASE=new URL('./',self.location.href);
 const SHELL=['./','./index.html','./manifest.webmanifest','./icon.svg','./apple-touch-icon.png'];
 self.addEventListener('install',event=>{
