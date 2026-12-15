@@ -221,7 +221,6 @@ function typesetMath(root) {
       for(const record of records) for(const node of record.addedNodes){
         if(node.nodeType!==1 || node.closest('mjx-container') || node.hasAttribute('data-math-typeset')) continue;
         render(node);
-        if(node.querySelectorAll) node.querySelectorAll('*').forEach(child=>{ if(hasMath(child)) render(child); });
       }
     });
     observer.observe(document.body,{childList:true,subtree:true});
