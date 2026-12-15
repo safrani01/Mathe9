@@ -243,10 +243,10 @@ const TOPICS = [
 {id:'wurzel', nr:'1', name:'Quadratwurzeln', icon:'√',
 kurz:`<ul>
 <li><b>√a</b> ist die <b>nicht negative</b> Zahl, deren Quadrat a ist (a ≥ 0).</li>
-<li>√(a·b) = √a · √b &nbsp; und &nbsp; √(a/b) = √a / √b</li>
-<li><b>√(a+b) ≠ √a + √b</b></li>
-<li>√(x²) = |x|</li>
-<li>Teilweise radizieren: √50 = √(25·2) = 5√2</li>
+<li>\\(\\sqrt{a\\cdot b}\\) = √a · √b &nbsp; und &nbsp; \\(\\sqrt{\\frac{a}{b}}\\) = √a / √b</li>
+<li><b>\\(\\sqrt{a+b}\\) ≠ √a + √b</b></li>
+<li>\\(\\sqrt{x^2}\\) = |x|</li>
+<li>Teilweise radizieren: √50 = \\(\\sqrt{25\\cdot 2}\\) = 5√2</li>
 <li>Nenner rational machen: 1/√3 = √3/3</li>
 <li>√2 ist irrational (nicht als Bruch darstellbar).</li></ul>`,
 lang:`<h4>Was ist eine Quadratwurzel?</h4>
@@ -260,7 +260,7 @@ lang:`<h4>Was ist eine Quadratwurzel?</h4>
 <p>√3·√12 = √36 = 6. &nbsp; 3√2 + 5√2 = 8√2 (nur gleiche Wurzeln zusammenfassen). &nbsp; √12 + √27 = 2√3 + 3√3 = 5√3.</p>
 <p>Nenner mit Summe: mit der 3. binomischen Formel erweitern: 1/(√5−2) = (√5+2)/(5−4) = √5+2.</p>
 <h4>Typische Fehler</h4>
-<p>√(9+16) = √25 = 5, <b>nicht</b> 3+4 = 7. &nbsp; √(x²) = |x|, denn für x = −3 ist √9 = 3.</p>`},
+<p>\\(\\sqrt{9+16}\\) = √25 = 5, <b>nicht</b> 3+4 = 7. &nbsp; \\(\\sqrt{x^2}\\) = |x|, denn für x = −3 ist √9 = 3.</p>`},
 
 {id:'qfunk', nr:'2.1', name:'Quadratische Funktionen', icon:'∪',
 kurz:`<ul>
@@ -419,10 +419,10 @@ const GEN = {
 wurzel:[
  ()=>{const n=ri(11,25);return num(`Berechne ohne Taschenrechner: √${n*n}`,n,`${n}² = ${n*n}, also √${n*n} = ${n}.`,'Denke an die Quadratzahlen bis 25².')},
  ()=>{const k=ri(2,9),r=pick([2,3,5,6,7]);return mc(`Radiziere teilweise: √${k*k*r}`,`${k}√${r}`,[`${r}√${k}`,`${k*k}√${r}`,`${k+1}√${r}`,`${k}√${r+1}`],`√${k*k*r} = √(${k*k}·${r}) = √${k*k}·√${r} = ${k}√${r}`,'Suche die größte Quadratzahl, die als Faktor enthalten ist.')},
- ()=>{const [a,b]=pick([[2,8],[3,12],[2,18],[5,20],[3,27],[2,32],[6,24],[7,28]]);const v=Math.sqrt(a*b);return num(`Berechne: √${a} · √${b}`,v,`√${a}·√${b} = √${a*b} = ${v}`,'√a·√b = √(a·b)')},
+ ()=>{const [a,b]=pick([[2,8],[3,12],[2,18],[5,20],[3,27],[2,32],[6,24],[7,28]]);const v=Math.sqrt(a*b);return num(`Berechne: √${a} · √${b}`,v,`√${a}·√${b} = √${a*b} = ${v}`,'√a·√b = \\(\\sqrt{a\\cdot b}\\)')},
  ()=>{const r=pick([2,3,5,7]),a=ri(2,9),b=ri(2,9);return mc(`Fasse zusammen: ${a}√${r} + ${b}√${r}`,`${a+b}√${r}`,[`${a+b}√${2*r}`,`${a*b}√${r}`,`√${(a+b)*r}`,`${a+b+1}√${r}`],`Gleiche Wurzeln wie gleiche Variablen: (${a}+${b})√${r} = ${a+b}√${r}`,'Klammere die Wurzel aus.')},
  ()=>{const r=pick([2,3,5,6,7,10]),a=ri(2,9)*r;return mc(`Mache den Nenner rational: ${a} / √${r}`,`${a/r}√${r}`,[`${a}√${r}`,`${a/r}`,`√${a}`,`${r}√${a/r}`,`${a/r+1}√${r}`],`${a}/√${r} = ${a}·√${r}/${r} = ${a/r}√${r}`,'Erweitere mit der Wurzel im Nenner.')},
- ()=>{const k=ri(2,12);return mc(`Vereinfache für beliebiges x: √(${k*k}x²)`,`${k}·|x|`,[`${k}x`,`−${k}x`,`${k*k}·|x|`,`±${k}x`],`√(x²) = |x|, da eine Wurzel nie negativ ist.`,'Was passiert, wenn x negativ ist?')},
+ ()=>{const k=ri(2,12);return mc(`Vereinfache für beliebiges x: √(${k*k}x²)`,`${k}·|x|`,[`${k}x`,`−${k}x`,`${k*k}·|x|`,`±${k}x`],`\\(\\sqrt{x^2}\\) = |x|, da eine Wurzel nie negativ ist.`,'Was passiert, wenn x negativ ist?')},
  ()=>{const n=ri(3,11),m=n*n+ri(1,2*n);return mc(`Zwischen welchen ganzen Zahlen liegt √${m}?`,`${n} und ${n+1}`,[`${n-1} und ${n}`,`${n+1} und ${n+2}`,`${n+2} und ${n+3}`],`${n*n} < ${m} < ${(n+1)*(n+1)}`,'Vergleiche mit Quadratzahlen.')},
  ()=>{const [p,q,h]=pick([[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15]]);return num(`Berechne: √(${p*p} + ${q*q})`,h,`Erst addieren: √${p*p+q*q} = ${h}. Nicht einzeln radizieren!`,'Die Summe zuerst ausrechnen.')},
  ()=>{const a=pick([2,3,5,7,10]),x=Math.floor(Math.sqrt(a))+1,n=(x+a/x)/2;return num(`Heron-Verfahren für √${a} mit Startwert x = ${x}. Berechne den nächsten Näherungswert (2 Nachkommastellen).`,Math.round(n*100)/100,`x_neu = (x + a/x)/2 = (${x} + ${de(a/x,4)})/2 ≈ ${de(n)}`,'x_neu = (x + a/x) : 2','',0.006)},
@@ -540,11 +540,11 @@ P('Das ist ein <b>Widerspruchsbeweis</b>: Man nimmt das Gegenteil an und zeigt, 
 MERK('Weil die Annahme zu einem Widerspruch führt, ist sie falsch: √2 ist nicht als Bruch darstellbar.'),
 TRY('Warum ist „vollständig gekürzt“ wichtig?','Nur deshalb ist „beide gerade“ ein Widerspruch.')),
 L('Rechenregeln',
-`<div class="merk">√a · √b = √(a·b)<br>√a : √b = √(a/b) (b &gt; 0)<br>Für + und − gibt es <b>keine</b> solche Regel!</div>`,
+`<div class="merk">√a · √b = \\(\\sqrt{a\\cdot b}\\)<br>√a : √b = \\(\\sqrt{\\frac{a}{b}}\\) (b &gt; 0)<br>Für + und − gibt es <b>keine</b> solche Regel!</div>`,
 EX('√2 · √50','= √100 = 10.'),
 EX('√75 : √3','= √25 = 5.'),
 EX('5√3 − 2√3 + √7','Gleiche Wurzeln zusammenfassen: 3√3 + √7.','Weiter geht es nicht: verschiedene Radikanden.'),
-ACH('√9 + √16 = 3 + 4 = 7, aber √(9+16) = 5. Das ist nicht dasselbe!'),
+ACH('√9 + √16 = 3 + 4 = 7, aber \\(\\sqrt{9+16}\\) = 5. Das ist nicht dasselbe!'),
 TRY('√6 · √24 = ?','√144 = 12.')),
 L('Teilweise radizieren und Nenner rational machen',
 P('<b>Teilweise radizieren:</b> Zerlege den Radikanden in „größte Quadratzahl mal Rest“.'),
@@ -555,11 +555,11 @@ EX('6/√3','Mit √3 erweitern: 6√3/3.','Kürzen: 2√3.'),
 EX('4/(√7 − √3)','3. binomische Formel: mit (√7 + √3) erweitern.','Nenner: 7 − 3 = 4.','Ergebnis: √7 + √3.'),
 TRY('10/√5 = ?','10√5/5 = 2√5.')),
 L('Wurzeln mit Variablen',
-P('Setze x = −5 ein: √((−5)²) = √25 = 5, also <b>nicht</b> −5, sondern |−5|.'),
-MERK('√(x²) = |x| (der Betrag von x).'),
-EX('√(49a²b⁴)','= 7 · |a| · b². Bei b² braucht man keinen Betrag, weil b² nie negativ ist.'),
-EX('Definitionsmenge von √(2x − 6)','Radikand ≥ 0: 2x − 6 ≥ 0.','x ≥ 3, also D = [3; ∞[.'),
-TRY('Definitionsmenge von √(5 − x)?','x ≤ 5.'))
+P('Setze x = −5 ein: \\(\\sqrt{(-5)^2}\\) = √25 = 5, also <b>nicht</b> −5, sondern |−5|.'),
+MERK('\\(\\sqrt{x^2}\\) = |x| (der Betrag von x).'),
+EX('\\(\\sqrt{49a^2b^4}\\)','= 7 · |a| · b². Bei b² braucht man keinen Betrag, weil b² nie negativ ist.'),
+EX('Definitionsmenge von \\(\\sqrt{2x-6}\\)','Radikand ≥ 0: 2x − 6 ≥ 0.','x ≥ 3, also D = [3; ∞[.'),
+TRY('Definitionsmenge von \\(\\sqrt{5-x}\\)?','x ≤ 5.'))
 ],
 qfunk:[
 L('Die Normalparabel',
@@ -818,7 +818,7 @@ wurzel:[
 ()=>{const a=ri(2,9),s=ri(3,9);return A('Definitionsmenge und Seitenlängen',`Ein Quadrat hat den Flächeninhalt ${s*s*2} cm².`,[
  Z(`Die Seitenlänge ist k·√2 cm. Bestimme k.`,s,2,`√${s*s*2} = ${s}√2`),
  Z(`Wie lang ist die Diagonale (in cm)?`,2*s,2,`d = a·√2 = ${s}·2 = ${2*s}`),
- Z(`Der Term √(x − ${a}) ist nur für x ≥ c definiert. Gib c an.`,a,1,`x − ${a} ≥ 0`),
+ Z(`Der Term \\(\\sqrt{x-${a}) ist nur für x ≥ c definiert. Gib c an.`,a,1,`x − ${a} ≥ 0`),
  W(`Vereinfache √(x² + ${2*a}x + ${a*a}).`,`|x + ${a}|`,[`x + ${a}`,`x² + ${a}`,`|x| + ${a}`],2,`Unter der Wurzel steht (x + ${a})².`)])}],
 qfunk:[
 ()=>{const h=nz(-4,4),a=pick([1,2,-1,-2]),s=ri(1,3),k=-a*s*s,b=-2*a*h,c=a*h*h+k;return A('Untersuche die Parabel',`Gegeben ist f(x) = ${term(a,b,c)}.`,[
@@ -1417,10 +1417,10 @@ const TOPICS = [
 {id:'wurzel', nr:'1', name:'Quadratwurzeln', icon:'√',
 kurz:`<ul>
 <li><b>√a</b> ist die <b>nicht negative</b> Zahl, deren Quadrat a ist (a ≥ 0).</li>
-<li>√(a·b) = √a · √b &nbsp; und &nbsp; √(a/b) = √a / √b</li>
-<li><b>√(a+b) ≠ √a + √b</b></li>
-<li>√(x²) = |x|</li>
-<li>Teilweise radizieren: √50 = √(25·2) = 5√2</li>
+<li>\\(\\sqrt{a\\cdot b}\\) = √a · √b &nbsp; und &nbsp; \\(\\sqrt{\\frac{a}{b}}\\) = √a / √b</li>
+<li><b>\\(\\sqrt{a+b}\\) ≠ √a + √b</b></li>
+<li>\\(\\sqrt{x^2}\\) = |x|</li>
+<li>Teilweise radizieren: √50 = \\(\\sqrt{25\\cdot 2}\\) = 5√2</li>
 <li>Nenner rational machen: 1/√3 = √3/3</li>
 <li>√2 ist irrational (nicht als Bruch darstellbar).</li></ul>`,
 lang:`<h4>Was ist eine Quadratwurzel?</h4>
@@ -1434,7 +1434,7 @@ lang:`<h4>Was ist eine Quadratwurzel?</h4>
 <p>√3·√12 = √36 = 6. &nbsp; 3√2 + 5√2 = 8√2 (nur gleiche Wurzeln zusammenfassen). &nbsp; √12 + √27 = 2√3 + 3√3 = 5√3.</p>
 <p>Nenner mit Summe: mit der 3. binomischen Formel erweitern: 1/(√5−2) = (√5+2)/(5−4) = √5+2.</p>
 <h4>Typische Fehler</h4>
-<p>√(9+16) = √25 = 5, <b>nicht</b> 3+4 = 7. &nbsp; √(x²) = |x|, denn für x = −3 ist √9 = 3.</p>`},
+<p>\\(\\sqrt{9+16}\\) = √25 = 5, <b>nicht</b> 3+4 = 7. &nbsp; \\(\\sqrt{x^2}\\) = |x|, denn für x = −3 ist √9 = 3.</p>`},
 
 {id:'qfunk', nr:'2.1', name:'Quadratische Funktionen', icon:'∪',
 kurz:`<ul>
@@ -1593,10 +1593,10 @@ const GEN = {
 wurzel:[
  ()=>{const n=ri(11,25);return num(`Berechne ohne Taschenrechner: √${n*n}`,n,`${n}² = ${n*n}, also √${n*n} = ${n}.`,'Denke an die Quadratzahlen bis 25².')},
  ()=>{const k=ri(2,9),r=pick([2,3,5,6,7]);return mc(`Radiziere teilweise: √${k*k*r}`,`${k}√${r}`,[`${r}√${k}`,`${k*k}√${r}`,`${k+1}√${r}`,`${k}√${r+1}`],`√${k*k*r} = √(${k*k}·${r}) = √${k*k}·√${r} = ${k}√${r}`,'Suche die größte Quadratzahl, die als Faktor enthalten ist.')},
- ()=>{const [a,b]=pick([[2,8],[3,12],[2,18],[5,20],[3,27],[2,32],[6,24],[7,28]]);const v=Math.sqrt(a*b);return num(`Berechne: √${a} · √${b}`,v,`√${a}·√${b} = √${a*b} = ${v}`,'√a·√b = √(a·b)')},
+ ()=>{const [a,b]=pick([[2,8],[3,12],[2,18],[5,20],[3,27],[2,32],[6,24],[7,28]]);const v=Math.sqrt(a*b);return num(`Berechne: √${a} · √${b}`,v,`√${a}·√${b} = √${a*b} = ${v}`,'√a·√b = \\(\\sqrt{a\\cdot b}\\)')},
  ()=>{const r=pick([2,3,5,7]),a=ri(2,9),b=ri(2,9);return mc(`Fasse zusammen: ${a}√${r} + ${b}√${r}`,`${a+b}√${r}`,[`${a+b}√${2*r}`,`${a*b}√${r}`,`√${(a+b)*r}`,`${a+b+1}√${r}`],`Gleiche Wurzeln wie gleiche Variablen: (${a}+${b})√${r} = ${a+b}√${r}`,'Klammere die Wurzel aus.')},
  ()=>{const r=pick([2,3,5,6,7,10]),a=ri(2,9)*r;return mc(`Mache den Nenner rational: ${a} / √${r}`,`${a/r}√${r}`,[`${a}√${r}`,`${a/r}`,`√${a}`,`${r}√${a/r}`,`${a/r+1}√${r}`],`${a}/√${r} = ${a}·√${r}/${r} = ${a/r}√${r}`,'Erweitere mit der Wurzel im Nenner.')},
- ()=>{const k=ri(2,12);return mc(`Vereinfache für beliebiges x: √(${k*k}x²)`,`${k}·|x|`,[`${k}x`,`−${k}x`,`${k*k}·|x|`,`±${k}x`],`√(x²) = |x|, da eine Wurzel nie negativ ist.`,'Was passiert, wenn x negativ ist?')},
+ ()=>{const k=ri(2,12);return mc(`Vereinfache für beliebiges x: √(${k*k}x²)`,`${k}·|x|`,[`${k}x`,`−${k}x`,`${k*k}·|x|`,`±${k}x`],`\\(\\sqrt{x^2}\\) = |x|, da eine Wurzel nie negativ ist.`,'Was passiert, wenn x negativ ist?')},
  ()=>{const n=ri(3,11),m=n*n+ri(1,2*n);return mc(`Zwischen welchen ganzen Zahlen liegt √${m}?`,`${n} und ${n+1}`,[`${n-1} und ${n}`,`${n+1} und ${n+2}`,`${n+2} und ${n+3}`],`${n*n} < ${m} < ${(n+1)*(n+1)}`,'Vergleiche mit Quadratzahlen.')},
  ()=>{const [p,q,h]=pick([[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15]]);return num(`Berechne: √(${p*p} + ${q*q})`,h,`Erst addieren: √${p*p+q*q} = ${h}. Nicht einzeln radizieren!`,'Die Summe zuerst ausrechnen.')},
  ()=>{const a=pick([2,3,5,7,10]),x=Math.floor(Math.sqrt(a))+1,n=(x+a/x)/2;return num(`Heron-Verfahren für √${a} mit Startwert x = ${x}. Berechne den nächsten Näherungswert (2 Nachkommastellen).`,Math.round(n*100)/100,`x_neu = (x + a/x)/2 = (${x} + ${de(a/x,4)})/2 ≈ ${de(n)}`,'x_neu = (x + a/x) : 2','',0.006)},
@@ -1714,11 +1714,11 @@ P('Das ist ein <b>Widerspruchsbeweis</b>: Man nimmt das Gegenteil an und zeigt, 
 MERK('Weil die Annahme zu einem Widerspruch führt, ist sie falsch: √2 ist nicht als Bruch darstellbar.'),
 TRY('Warum ist „vollständig gekürzt“ wichtig?','Nur deshalb ist „beide gerade“ ein Widerspruch.')),
 L('Rechenregeln',
-`<div class="merk">√a · √b = √(a·b)<br>√a : √b = √(a/b) (b &gt; 0)<br>Für + und − gibt es <b>keine</b> solche Regel!</div>`,
+`<div class="merk">√a · √b = \\(\\sqrt{a\\cdot b}\\)<br>√a : √b = \\(\\sqrt{\\frac{a}{b}}\\) (b &gt; 0)<br>Für + und − gibt es <b>keine</b> solche Regel!</div>`,
 EX('√2 · √50','= √100 = 10.'),
 EX('√75 : √3','= √25 = 5.'),
 EX('5√3 − 2√3 + √7','Gleiche Wurzeln zusammenfassen: 3√3 + √7.','Weiter geht es nicht: verschiedene Radikanden.'),
-ACH('√9 + √16 = 3 + 4 = 7, aber √(9+16) = 5. Das ist nicht dasselbe!'),
+ACH('√9 + √16 = 3 + 4 = 7, aber \\(\\sqrt{9+16}\\) = 5. Das ist nicht dasselbe!'),
 TRY('√6 · √24 = ?','√144 = 12.')),
 L('Teilweise radizieren und Nenner rational machen',
 P('<b>Teilweise radizieren:</b> Zerlege den Radikanden in „größte Quadratzahl mal Rest“.'),
@@ -1729,11 +1729,11 @@ EX('6/√3','Mit √3 erweitern: 6√3/3.','Kürzen: 2√3.'),
 EX('4/(√7 − √3)','3. binomische Formel: mit (√7 + √3) erweitern.','Nenner: 7 − 3 = 4.','Ergebnis: √7 + √3.'),
 TRY('10/√5 = ?','10√5/5 = 2√5.')),
 L('Wurzeln mit Variablen',
-P('Setze x = −5 ein: √((−5)²) = √25 = 5, also <b>nicht</b> −5, sondern |−5|.'),
-MERK('√(x²) = |x| (der Betrag von x).'),
-EX('√(49a²b⁴)','= 7 · |a| · b². Bei b² braucht man keinen Betrag, weil b² nie negativ ist.'),
-EX('Definitionsmenge von √(2x − 6)','Radikand ≥ 0: 2x − 6 ≥ 0.','x ≥ 3, also D = [3; ∞[.'),
-TRY('Definitionsmenge von √(5 − x)?','x ≤ 5.'))
+P('Setze x = −5 ein: \\(\\sqrt{(-5)^2}\\) = √25 = 5, also <b>nicht</b> −5, sondern |−5|.'),
+MERK('\\(\\sqrt{x^2}\\) = |x| (der Betrag von x).'),
+EX('\\(\\sqrt{49a^2b^4}\\)','= 7 · |a| · b². Bei b² braucht man keinen Betrag, weil b² nie negativ ist.'),
+EX('Definitionsmenge von \\(\\sqrt{2x-6}\\)','Radikand ≥ 0: 2x − 6 ≥ 0.','x ≥ 3, also D = [3; ∞[.'),
+TRY('Definitionsmenge von \\(\\sqrt{5-x}\\)?','x ≤ 5.'))
 ],
 qfunk:[
 L('Die Normalparabel',
@@ -1992,7 +1992,7 @@ wurzel:[
 ()=>{const a=ri(2,9),s=ri(3,9);return A('Definitionsmenge und Seitenlängen',`Ein Quadrat hat den Flächeninhalt ${s*s*2} cm².`,[
  Z(`Die Seitenlänge ist k·√2 cm. Bestimme k.`,s,2,`√${s*s*2} = ${s}√2`),
  Z(`Wie lang ist die Diagonale (in cm)?`,2*s,2,`d = a·√2 = ${s}·2 = ${2*s}`),
- Z(`Der Term √(x − ${a}) ist nur für x ≥ c definiert. Gib c an.`,a,1,`x − ${a} ≥ 0`),
+ Z(`Der Term \\(\\sqrt{x-${a}) ist nur für x ≥ c definiert. Gib c an.`,a,1,`x − ${a} ≥ 0`),
  W(`Vereinfache √(x² + ${2*a}x + ${a*a}).`,`|x + ${a}|`,[`x + ${a}`,`x² + ${a}`,`|x| + ${a}`],2,`Unter der Wurzel steht (x + ${a})².`)])}],
 qfunk:[
 ()=>{const h=nz(-4,4),a=pick([1,2,-1,-2]),s=ri(1,3),k=-a*s*s,b=-2*a*h,c=a*h*h+k;return A('Untersuche die Parabel',`Gegeben ist f(x) = ${term(a,b,c)}.`,[
@@ -2613,10 +2613,10 @@ const TOPICS = [
 {id:'wurzel', nr:'1', name:'Quadratwurzeln', icon:'√',
 kurz:`<ul>
 <li><b>√a</b> ist die <b>nicht negative</b> Zahl, deren Quadrat a ist (a ≥ 0).</li>
-<li>√(a·b) = √a · √b &nbsp; und &nbsp; √(a/b) = √a / √b</li>
-<li><b>√(a+b) ≠ √a + √b</b></li>
-<li>√(x²) = |x|</li>
-<li>Teilweise radizieren: √50 = √(25·2) = 5√2</li>
+<li>\\(\\sqrt{a\\cdot b}\\) = √a · √b &nbsp; und &nbsp; \\(\\sqrt{\\frac{a}{b}}\\) = √a / √b</li>
+<li><b>\\(\\sqrt{a+b}\\) ≠ √a + √b</b></li>
+<li>\\(\\sqrt{x^2}\\) = |x|</li>
+<li>Teilweise radizieren: √50 = \\(\\sqrt{25\\cdot 2}\\) = 5√2</li>
 <li>Nenner rational machen: 1/√3 = √3/3</li>
 <li>√2 ist irrational (nicht als Bruch darstellbar).</li></ul>`,
 lang:`<h4>Was ist eine Quadratwurzel?</h4>
@@ -2630,7 +2630,7 @@ lang:`<h4>Was ist eine Quadratwurzel?</h4>
 <p>√3·√12 = √36 = 6. &nbsp; 3√2 + 5√2 = 8√2 (nur gleiche Wurzeln zusammenfassen). &nbsp; √12 + √27 = 2√3 + 3√3 = 5√3.</p>
 <p>Nenner mit Summe: mit der 3. binomischen Formel erweitern: 1/(√5−2) = (√5+2)/(5−4) = √5+2.</p>
 <h4>Typische Fehler</h4>
-<p>√(9+16) = √25 = 5, <b>nicht</b> 3+4 = 7. &nbsp; √(x²) = |x|, denn für x = −3 ist √9 = 3.</p>`},
+<p>\\(\\sqrt{9+16}\\) = √25 = 5, <b>nicht</b> 3+4 = 7. &nbsp; \\(\\sqrt{x^2}\\) = |x|, denn für x = −3 ist √9 = 3.</p>`},
 
 {id:'qfunk', nr:'2.1', name:'Quadratische Funktionen', icon:'∪',
 kurz:`<ul>
@@ -2789,10 +2789,10 @@ const GEN = {
 wurzel:[
  ()=>{const n=ri(11,25);return num(`Berechne ohne Taschenrechner: √${n*n}`,n,`${n}² = ${n*n}, also √${n*n} = ${n}.`,'Denke an die Quadratzahlen bis 25².')},
  ()=>{const k=ri(2,9),r=pick([2,3,5,6,7]);return mc(`Radiziere teilweise: √${k*k*r}`,`${k}√${r}`,[`${r}√${k}`,`${k*k}√${r}`,`${k+1}√${r}`,`${k}√${r+1}`],`√${k*k*r} = √(${k*k}·${r}) = √${k*k}·√${r} = ${k}√${r}`,'Suche die größte Quadratzahl, die als Faktor enthalten ist.')},
- ()=>{const [a,b]=pick([[2,8],[3,12],[2,18],[5,20],[3,27],[2,32],[6,24],[7,28]]);const v=Math.sqrt(a*b);return num(`Berechne: √${a} · √${b}`,v,`√${a}·√${b} = √${a*b} = ${v}`,'√a·√b = √(a·b)')},
+ ()=>{const [a,b]=pick([[2,8],[3,12],[2,18],[5,20],[3,27],[2,32],[6,24],[7,28]]);const v=Math.sqrt(a*b);return num(`Berechne: √${a} · √${b}`,v,`√${a}·√${b} = √${a*b} = ${v}`,'√a·√b = \\(\\sqrt{a\\cdot b}\\)')},
  ()=>{const r=pick([2,3,5,7]),a=ri(2,9),b=ri(2,9);return mc(`Fasse zusammen: ${a}√${r} + ${b}√${r}`,`${a+b}√${r}`,[`${a+b}√${2*r}`,`${a*b}√${r}`,`√${(a+b)*r}`,`${a+b+1}√${r}`],`Gleiche Wurzeln wie gleiche Variablen: (${a}+${b})√${r} = ${a+b}√${r}`,'Klammere die Wurzel aus.')},
  ()=>{const r=pick([2,3,5,6,7,10]),a=ri(2,9)*r;return mc(`Mache den Nenner rational: ${a} / √${r}`,`${a/r}√${r}`,[`${a}√${r}`,`${a/r}`,`√${a}`,`${r}√${a/r}`,`${a/r+1}√${r}`],`${a}/√${r} = ${a}·√${r}/${r} = ${a/r}√${r}`,'Erweitere mit der Wurzel im Nenner.')},
- ()=>{const k=ri(2,12);return mc(`Vereinfache für beliebiges x: √(${k*k}x²)`,`${k}·|x|`,[`${k}x`,`−${k}x`,`${k*k}·|x|`,`±${k}x`],`√(x²) = |x|, da eine Wurzel nie negativ ist.`,'Was passiert, wenn x negativ ist?')},
+ ()=>{const k=ri(2,12);return mc(`Vereinfache für beliebiges x: √(${k*k}x²)`,`${k}·|x|`,[`${k}x`,`−${k}x`,`${k*k}·|x|`,`±${k}x`],`\\(\\sqrt{x^2}\\) = |x|, da eine Wurzel nie negativ ist.`,'Was passiert, wenn x negativ ist?')},
  ()=>{const n=ri(3,11),m=n*n+ri(1,2*n);return mc(`Zwischen welchen ganzen Zahlen liegt √${m}?`,`${n} und ${n+1}`,[`${n-1} und ${n}`,`${n+1} und ${n+2}`,`${n+2} und ${n+3}`],`${n*n} < ${m} < ${(n+1)*(n+1)}`,'Vergleiche mit Quadratzahlen.')},
  ()=>{const [p,q,h]=pick([[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15]]);return num(`Berechne: √(${p*p} + ${q*q})`,h,`Erst addieren: √${p*p+q*q} = ${h}. Nicht einzeln radizieren!`,'Die Summe zuerst ausrechnen.')},
  ()=>{const a=pick([2,3,5,7,10]),x=Math.floor(Math.sqrt(a))+1,n=(x+a/x)/2;return num(`Heron-Verfahren für √${a} mit Startwert x = ${x}. Berechne den nächsten Näherungswert (2 Nachkommastellen).`,Math.round(n*100)/100,`x_neu = (x + a/x)/2 = (${x} + ${de(a/x,4)})/2 ≈ ${de(n)}`,'x_neu = (x + a/x) : 2','',0.006)},
@@ -2910,11 +2910,11 @@ P('Das ist ein <b>Widerspruchsbeweis</b>: Man nimmt das Gegenteil an und zeigt, 
 MERK('Weil die Annahme zu einem Widerspruch führt, ist sie falsch: √2 ist nicht als Bruch darstellbar.'),
 TRY('Warum ist „vollständig gekürzt“ wichtig?','Nur deshalb ist „beide gerade“ ein Widerspruch.')),
 L('Rechenregeln',
-`<div class="merk">√a · √b = √(a·b)<br>√a : √b = √(a/b) (b &gt; 0)<br>Für + und − gibt es <b>keine</b> solche Regel!</div>`,
+`<div class="merk">√a · √b = \\(\\sqrt{a\\cdot b}\\)<br>√a : √b = \\(\\sqrt{\\frac{a}{b}}\\) (b &gt; 0)<br>Für + und − gibt es <b>keine</b> solche Regel!</div>`,
 EX('√2 · √50','= √100 = 10.'),
 EX('√75 : √3','= √25 = 5.'),
 EX('5√3 − 2√3 + √7','Gleiche Wurzeln zusammenfassen: 3√3 + √7.','Weiter geht es nicht: verschiedene Radikanden.'),
-ACH('√9 + √16 = 3 + 4 = 7, aber √(9+16) = 5. Das ist nicht dasselbe!'),
+ACH('√9 + √16 = 3 + 4 = 7, aber \\(\\sqrt{9+16}\\) = 5. Das ist nicht dasselbe!'),
 TRY('√6 · √24 = ?','√144 = 12.')),
 L('Teilweise radizieren und Nenner rational machen',
 P('<b>Teilweise radizieren:</b> Zerlege den Radikanden in „größte Quadratzahl mal Rest“.'),
@@ -2925,11 +2925,11 @@ EX('6/√3','Mit √3 erweitern: 6√3/3.','Kürzen: 2√3.'),
 EX('4/(√7 − √3)','3. binomische Formel: mit (√7 + √3) erweitern.','Nenner: 7 − 3 = 4.','Ergebnis: √7 + √3.'),
 TRY('10/√5 = ?','10√5/5 = 2√5.')),
 L('Wurzeln mit Variablen',
-P('Setze x = −5 ein: √((−5)²) = √25 = 5, also <b>nicht</b> −5, sondern |−5|.'),
-MERK('√(x²) = |x| (der Betrag von x).'),
-EX('√(49a²b⁴)','= 7 · |a| · b². Bei b² braucht man keinen Betrag, weil b² nie negativ ist.'),
-EX('Definitionsmenge von √(2x − 6)','Radikand ≥ 0: 2x − 6 ≥ 0.','x ≥ 3, also D = [3; ∞[.'),
-TRY('Definitionsmenge von √(5 − x)?','x ≤ 5.'))
+P('Setze x = −5 ein: \\(\\sqrt{(-5)^2}\\) = √25 = 5, also <b>nicht</b> −5, sondern |−5|.'),
+MERK('\\(\\sqrt{x^2}\\) = |x| (der Betrag von x).'),
+EX('\\(\\sqrt{49a^2b^4}\\)','= 7 · |a| · b². Bei b² braucht man keinen Betrag, weil b² nie negativ ist.'),
+EX('Definitionsmenge von \\(\\sqrt{2x-6}\\)','Radikand ≥ 0: 2x − 6 ≥ 0.','x ≥ 3, also D = [3; ∞[.'),
+TRY('Definitionsmenge von \\(\\sqrt{5-x}\\)?','x ≤ 5.'))
 ],
 qfunk:[
 L('Die Normalparabel',
@@ -3188,7 +3188,7 @@ wurzel:[
 ()=>{const a=ri(2,9),s=ri(3,9);return A('Definitionsmenge und Seitenlängen',`Ein Quadrat hat den Flächeninhalt ${s*s*2} cm².`,[
  Z(`Die Seitenlänge ist k·√2 cm. Bestimme k.`,s,2,`√${s*s*2} = ${s}√2`),
  Z(`Wie lang ist die Diagonale (in cm)?`,2*s,2,`d = a·√2 = ${s}·2 = ${2*s}`),
- Z(`Der Term √(x − ${a}) ist nur für x ≥ c definiert. Gib c an.`,a,1,`x − ${a} ≥ 0`),
+ Z(`Der Term \\(\\sqrt{x-${a}) ist nur für x ≥ c definiert. Gib c an.`,a,1,`x − ${a} ≥ 0`),
  W(`Vereinfache √(x² + ${2*a}x + ${a*a}).`,`|x + ${a}|`,[`x + ${a}`,`x² + ${a}`,`|x| + ${a}`],2,`Unter der Wurzel steht (x + ${a})².`)])}],
 qfunk:[
 ()=>{const h=nz(-4,4),a=pick([1,2,-1,-2]),s=ri(1,3),k=-a*s*s,b=-2*a*h,c=a*h*h+k;return A('Untersuche die Parabel',`Gegeben ist f(x) = ${term(a,b,c)}.`,[
@@ -3818,10 +3818,10 @@ const TOPICS = [
 {id:'wurzel', nr:'1', name:'Quadratwurzeln', icon:'√',
 kurz:`<ul>
 <li><b>√a</b> ist die <b>nicht negative</b> Zahl, deren Quadrat a ist (a ≥ 0).</li>
-<li>√(a·b) = √a · √b &nbsp; und &nbsp; √(a/b) = √a / √b</li>
-<li><b>√(a+b) ≠ √a + √b</b></li>
-<li>√(x²) = |x|</li>
-<li>Teilweise radizieren: √50 = √(25·2) = 5√2</li>
+<li>\\(\\sqrt{a\\cdot b}\\) = √a · √b &nbsp; und &nbsp; \\(\\sqrt{\\frac{a}{b}}\\) = √a / √b</li>
+<li><b>\\(\\sqrt{a+b}\\) ≠ √a + √b</b></li>
+<li>\\(\\sqrt{x^2}\\) = |x|</li>
+<li>Teilweise radizieren: √50 = \\(\\sqrt{25\\cdot 2}\\) = 5√2</li>
 <li>Nenner rational machen: 1/√3 = √3/3</li>
 <li>√2 ist irrational (nicht als Bruch darstellbar).</li></ul>`,
 lang:`<h4>Was ist eine Quadratwurzel?</h4>
@@ -3835,7 +3835,7 @@ lang:`<h4>Was ist eine Quadratwurzel?</h4>
 <p>√3·√12 = √36 = 6. &nbsp; 3√2 + 5√2 = 8√2 (nur gleiche Wurzeln zusammenfassen). &nbsp; √12 + √27 = 2√3 + 3√3 = 5√3.</p>
 <p>Nenner mit Summe: mit der 3. binomischen Formel erweitern: 1/(√5−2) = (√5+2)/(5−4) = √5+2.</p>
 <h4>Typische Fehler</h4>
-<p>√(9+16) = √25 = 5, <b>nicht</b> 3+4 = 7. &nbsp; √(x²) = |x|, denn für x = −3 ist √9 = 3.</p>`},
+<p>\\(\\sqrt{9+16}\\) = √25 = 5, <b>nicht</b> 3+4 = 7. &nbsp; \\(\\sqrt{x^2}\\) = |x|, denn für x = −3 ist √9 = 3.</p>`},
 
 {id:'qfunk', nr:'2.1', name:'Quadratische Funktionen', icon:'∪',
 kurz:`<ul>
@@ -3994,10 +3994,10 @@ const GEN = {
 wurzel:[
  ()=>{const n=ri(11,25);return num(`Berechne ohne Taschenrechner: √${n*n}`,n,`${n}² = ${n*n}, also √${n*n} = ${n}.`,'Denke an die Quadratzahlen bis 25².')},
  ()=>{const k=ri(2,9),r=pick([2,3,5,6,7]);return mc(`Radiziere teilweise: √${k*k*r}`,`${k}√${r}`,[`${r}√${k}`,`${k*k}√${r}`,`${k+1}√${r}`,`${k}√${r+1}`],`√${k*k*r} = √(${k*k}·${r}) = √${k*k}·√${r} = ${k}√${r}`,'Suche die größte Quadratzahl, die als Faktor enthalten ist.')},
- ()=>{const [a,b]=pick([[2,8],[3,12],[2,18],[5,20],[3,27],[2,32],[6,24],[7,28]]);const v=Math.sqrt(a*b);return num(`Berechne: √${a} · √${b}`,v,`√${a}·√${b} = √${a*b} = ${v}`,'√a·√b = √(a·b)')},
+ ()=>{const [a,b]=pick([[2,8],[3,12],[2,18],[5,20],[3,27],[2,32],[6,24],[7,28]]);const v=Math.sqrt(a*b);return num(`Berechne: √${a} · √${b}`,v,`√${a}·√${b} = √${a*b} = ${v}`,'√a·√b = \\(\\sqrt{a\\cdot b}\\)')},
  ()=>{const r=pick([2,3,5,7]),a=ri(2,9),b=ri(2,9);return mc(`Fasse zusammen: ${a}√${r} + ${b}√${r}`,`${a+b}√${r}`,[`${a+b}√${2*r}`,`${a*b}√${r}`,`√${(a+b)*r}`,`${a+b+1}√${r}`],`Gleiche Wurzeln wie gleiche Variablen: (${a}+${b})√${r} = ${a+b}√${r}`,'Klammere die Wurzel aus.')},
  ()=>{const r=pick([2,3,5,6,7,10]),a=ri(2,9)*r;return mc(`Mache den Nenner rational: ${a} / √${r}`,`${a/r}√${r}`,[`${a}√${r}`,`${a/r}`,`√${a}`,`${r}√${a/r}`,`${a/r+1}√${r}`],`${a}/√${r} = ${a}·√${r}/${r} = ${a/r}√${r}`,'Erweitere mit der Wurzel im Nenner.')},
- ()=>{const k=ri(2,12);return mc(`Vereinfache für beliebiges x: √(${k*k}x²)`,`${k}·|x|`,[`${k}x`,`−${k}x`,`${k*k}·|x|`,`±${k}x`],`√(x²) = |x|, da eine Wurzel nie negativ ist.`,'Was passiert, wenn x negativ ist?')},
+ ()=>{const k=ri(2,12);return mc(`Vereinfache für beliebiges x: √(${k*k}x²)`,`${k}·|x|`,[`${k}x`,`−${k}x`,`${k*k}·|x|`,`±${k}x`],`\\(\\sqrt{x^2}\\) = |x|, da eine Wurzel nie negativ ist.`,'Was passiert, wenn x negativ ist?')},
  ()=>{const n=ri(3,11),m=n*n+ri(1,2*n);return mc(`Zwischen welchen ganzen Zahlen liegt √${m}?`,`${n} und ${n+1}`,[`${n-1} und ${n}`,`${n+1} und ${n+2}`,`${n+2} und ${n+3}`],`${n*n} < ${m} < ${(n+1)*(n+1)}`,'Vergleiche mit Quadratzahlen.')},
  ()=>{const [p,q,h]=pick([[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15]]);return num(`Berechne: √(${p*p} + ${q*q})`,h,`Erst addieren: √${p*p+q*q} = ${h}. Nicht einzeln radizieren!`,'Die Summe zuerst ausrechnen.')},
  ()=>{const a=pick([2,3,5,7,10]),x=Math.floor(Math.sqrt(a))+1,n=(x+a/x)/2;return num(`Heron-Verfahren für √${a} mit Startwert x = ${x}. Berechne den nächsten Näherungswert (2 Nachkommastellen).`,Math.round(n*100)/100,`x_neu = (x + a/x)/2 = (${x} + ${de(a/x,4)})/2 ≈ ${de(n)}`,'x_neu = (x + a/x) : 2','',0.006)},
@@ -4115,11 +4115,11 @@ P('Das ist ein <b>Widerspruchsbeweis</b>: Man nimmt das Gegenteil an und zeigt, 
 MERK('Weil die Annahme zu einem Widerspruch führt, ist sie falsch: √2 ist nicht als Bruch darstellbar.'),
 TRY('Warum ist „vollständig gekürzt“ wichtig?','Nur deshalb ist „beide gerade“ ein Widerspruch.')),
 L('Rechenregeln',
-`<div class="merk">√a · √b = √(a·b)<br>√a : √b = √(a/b) (b &gt; 0)<br>Für + und − gibt es <b>keine</b> solche Regel!</div>`,
+`<div class="merk">√a · √b = \\(\\sqrt{a\\cdot b}\\)<br>√a : √b = \\(\\sqrt{\\frac{a}{b}}\\) (b &gt; 0)<br>Für + und − gibt es <b>keine</b> solche Regel!</div>`,
 EX('√2 · √50','= √100 = 10.'),
 EX('√75 : √3','= √25 = 5.'),
 EX('5√3 − 2√3 + √7','Gleiche Wurzeln zusammenfassen: 3√3 + √7.','Weiter geht es nicht: verschiedene Radikanden.'),
-ACH('√9 + √16 = 3 + 4 = 7, aber √(9+16) = 5. Das ist nicht dasselbe!'),
+ACH('√9 + √16 = 3 + 4 = 7, aber \\(\\sqrt{9+16}\\) = 5. Das ist nicht dasselbe!'),
 TRY('√6 · √24 = ?','√144 = 12.')),
 L('Teilweise radizieren und Nenner rational machen',
 P('<b>Teilweise radizieren:</b> Zerlege den Radikanden in „größte Quadratzahl mal Rest“.'),
@@ -4130,11 +4130,11 @@ EX('6/√3','Mit √3 erweitern: 6√3/3.','Kürzen: 2√3.'),
 EX('4/(√7 − √3)','3. binomische Formel: mit (√7 + √3) erweitern.','Nenner: 7 − 3 = 4.','Ergebnis: √7 + √3.'),
 TRY('10/√5 = ?','10√5/5 = 2√5.')),
 L('Wurzeln mit Variablen',
-P('Setze x = −5 ein: √((−5)²) = √25 = 5, also <b>nicht</b> −5, sondern |−5|.'),
-MERK('√(x²) = |x| (der Betrag von x).'),
-EX('√(49a²b⁴)','= 7 · |a| · b². Bei b² braucht man keinen Betrag, weil b² nie negativ ist.'),
-EX('Definitionsmenge von √(2x − 6)','Radikand ≥ 0: 2x − 6 ≥ 0.','x ≥ 3, also D = [3; ∞[.'),
-TRY('Definitionsmenge von √(5 − x)?','x ≤ 5.'))
+P('Setze x = −5 ein: \\(\\sqrt{(-5)^2}\\) = √25 = 5, also <b>nicht</b> −5, sondern |−5|.'),
+MERK('\\(\\sqrt{x^2}\\) = |x| (der Betrag von x).'),
+EX('\\(\\sqrt{49a^2b^4}\\)','= 7 · |a| · b². Bei b² braucht man keinen Betrag, weil b² nie negativ ist.'),
+EX('Definitionsmenge von \\(\\sqrt{2x-6}\\)','Radikand ≥ 0: 2x − 6 ≥ 0.','x ≥ 3, also D = [3; ∞[.'),
+TRY('Definitionsmenge von \\(\\sqrt{5-x}\\)?','x ≤ 5.'))
 ],
 qfunk:[
 L('Die Normalparabel',
@@ -4393,7 +4393,7 @@ wurzel:[
 ()=>{const a=ri(2,9),s=ri(3,9);return A('Definitionsmenge und Seitenlängen',`Ein Quadrat hat den Flächeninhalt ${s*s*2} cm².`,[
  Z(`Die Seitenlänge ist k·√2 cm. Bestimme k.`,s,2,`√${s*s*2} = ${s}√2`),
  Z(`Wie lang ist die Diagonale (in cm)?`,2*s,2,`d = a·√2 = ${s}·2 = ${2*s}`),
- Z(`Der Term √(x − ${a}) ist nur für x ≥ c definiert. Gib c an.`,a,1,`x − ${a} ≥ 0`),
+ Z(`Der Term \\(\\sqrt{x-${a}) ist nur für x ≥ c definiert. Gib c an.`,a,1,`x − ${a} ≥ 0`),
  W(`Vereinfache √(x² + ${2*a}x + ${a*a}).`,`|x + ${a}|`,[`x + ${a}`,`x² + ${a}`,`|x| + ${a}`],2,`Unter der Wurzel steht (x + ${a})².`)])}],
 qfunk:[
 ()=>{const h=nz(-4,4),a=pick([1,2,-1,-2]),s=ri(1,3),k=-a*s*s,b=-2*a*h,c=a*h*h+k;return A('Untersuche die Parabel',`Gegeben ist f(x) = ${term(a,b,c)}.`,[
@@ -4992,10 +4992,10 @@ const TOPICS = [
 {id:'wurzel', nr:'1', name:'Quadratwurzeln', icon:'√',
 kurz:`<ul>
 <li><b>√a</b> ist die <b>nicht negative</b> Zahl, deren Quadrat a ist (a ≥ 0).</li>
-<li>√(a·b) = √a · √b &nbsp; und &nbsp; √(a/b) = √a / √b</li>
-<li><b>√(a+b) ≠ √a + √b</b></li>
-<li>√(x²) = |x|</li>
-<li>Teilweise radizieren: √50 = √(25·2) = 5√2</li>
+<li>\\(\\sqrt{a\\cdot b}\\) = √a · √b &nbsp; und &nbsp; \\(\\sqrt{\\frac{a}{b}}\\) = √a / √b</li>
+<li><b>\\(\\sqrt{a+b}\\) ≠ √a + √b</b></li>
+<li>\\(\\sqrt{x^2}\\) = |x|</li>
+<li>Teilweise radizieren: √50 = \\(\\sqrt{25\\cdot 2}\\) = 5√2</li>
 <li>Nenner rational machen: 1/√3 = √3/3</li>
 <li>√2 ist irrational (nicht als Bruch darstellbar).</li></ul>`,
 lang:`<h4>Was ist eine Quadratwurzel?</h4>
@@ -5009,7 +5009,7 @@ lang:`<h4>Was ist eine Quadratwurzel?</h4>
 <p>√3·√12 = √36 = 6. &nbsp; 3√2 + 5√2 = 8√2 (nur gleiche Wurzeln zusammenfassen). &nbsp; √12 + √27 = 2√3 + 3√3 = 5√3.</p>
 <p>Nenner mit Summe: mit der 3. binomischen Formel erweitern: 1/(√5−2) = (√5+2)/(5−4) = √5+2.</p>
 <h4>Typische Fehler</h4>
-<p>√(9+16) = √25 = 5, <b>nicht</b> 3+4 = 7. &nbsp; √(x²) = |x|, denn für x = −3 ist √9 = 3.</p>`},
+<p>\\(\\sqrt{9+16}\\) = √25 = 5, <b>nicht</b> 3+4 = 7. &nbsp; \\(\\sqrt{x^2}\\) = |x|, denn für x = −3 ist √9 = 3.</p>`},
 
 {id:'qfunk', nr:'2.1', name:'Quadratische Funktionen', icon:'∪',
 kurz:`<ul>
@@ -5168,10 +5168,10 @@ const GEN = {
 wurzel:[
  ()=>{const n=ri(11,25);return num(`Berechne ohne Taschenrechner: √${n*n}`,n,`${n}² = ${n*n}, also √${n*n} = ${n}.`,'Denke an die Quadratzahlen bis 25².')},
  ()=>{const k=ri(2,9),r=pick([2,3,5,6,7]);return mc(`Radiziere teilweise: √${k*k*r}`,`${k}√${r}`,[`${r}√${k}`,`${k*k}√${r}`,`${k+1}√${r}`,`${k}√${r+1}`],`√${k*k*r} = √(${k*k}·${r}) = √${k*k}·√${r} = ${k}√${r}`,'Suche die größte Quadratzahl, die als Faktor enthalten ist.')},
- ()=>{const [a,b]=pick([[2,8],[3,12],[2,18],[5,20],[3,27],[2,32],[6,24],[7,28]]);const v=Math.sqrt(a*b);return num(`Berechne: √${a} · √${b}`,v,`√${a}·√${b} = √${a*b} = ${v}`,'√a·√b = √(a·b)')},
+ ()=>{const [a,b]=pick([[2,8],[3,12],[2,18],[5,20],[3,27],[2,32],[6,24],[7,28]]);const v=Math.sqrt(a*b);return num(`Berechne: √${a} · √${b}`,v,`√${a}·√${b} = √${a*b} = ${v}`,'√a·√b = \\(\\sqrt{a\\cdot b}\\)')},
  ()=>{const r=pick([2,3,5,7]),a=ri(2,9),b=ri(2,9);return mc(`Fasse zusammen: ${a}√${r} + ${b}√${r}`,`${a+b}√${r}`,[`${a+b}√${2*r}`,`${a*b}√${r}`,`√${(a+b)*r}`,`${a+b+1}√${r}`],`Gleiche Wurzeln wie gleiche Variablen: (${a}+${b})√${r} = ${a+b}√${r}`,'Klammere die Wurzel aus.')},
  ()=>{const r=pick([2,3,5,6,7,10]),a=ri(2,9)*r;return mc(`Mache den Nenner rational: ${a} / √${r}`,`${a/r}√${r}`,[`${a}√${r}`,`${a/r}`,`√${a}`,`${r}√${a/r}`,`${a/r+1}√${r}`],`${a}/√${r} = ${a}·√${r}/${r} = ${a/r}√${r}`,'Erweitere mit der Wurzel im Nenner.')},
- ()=>{const k=ri(2,12);return mc(`Vereinfache für beliebiges x: √(${k*k}x²)`,`${k}·|x|`,[`${k}x`,`−${k}x`,`${k*k}·|x|`,`±${k}x`],`√(x²) = |x|, da eine Wurzel nie negativ ist.`,'Was passiert, wenn x negativ ist?')},
+ ()=>{const k=ri(2,12);return mc(`Vereinfache für beliebiges x: √(${k*k}x²)`,`${k}·|x|`,[`${k}x`,`−${k}x`,`${k*k}·|x|`,`±${k}x`],`\\(\\sqrt{x^2}\\) = |x|, da eine Wurzel nie negativ ist.`,'Was passiert, wenn x negativ ist?')},
  ()=>{const n=ri(3,11),m=n*n+ri(1,2*n);return mc(`Zwischen welchen ganzen Zahlen liegt √${m}?`,`${n} und ${n+1}`,[`${n-1} und ${n}`,`${n+1} und ${n+2}`,`${n+2} und ${n+3}`],`${n*n} < ${m} < ${(n+1)*(n+1)}`,'Vergleiche mit Quadratzahlen.')},
  ()=>{const [p,q,h]=pick([[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15]]);return num(`Berechne: √(${p*p} + ${q*q})`,h,`Erst addieren: √${p*p+q*q} = ${h}. Nicht einzeln radizieren!`,'Die Summe zuerst ausrechnen.')},
  ()=>{const a=pick([2,3,5,7,10]),x=Math.floor(Math.sqrt(a))+1,n=(x+a/x)/2;return num(`Heron-Verfahren für √${a} mit Startwert x = ${x}. Berechne den nächsten Näherungswert (2 Nachkommastellen).`,Math.round(n*100)/100,`x_neu = (x + a/x)/2 = (${x} + ${de(a/x,4)})/2 ≈ ${de(n)}`,'x_neu = (x + a/x) : 2','',0.006)},
@@ -5289,11 +5289,11 @@ P('Das ist ein <b>Widerspruchsbeweis</b>: Man nimmt das Gegenteil an und zeigt, 
 MERK('Weil die Annahme zu einem Widerspruch führt, ist sie falsch: √2 ist nicht als Bruch darstellbar.'),
 TRY('Warum ist „vollständig gekürzt“ wichtig?','Nur deshalb ist „beide gerade“ ein Widerspruch.')),
 L('Rechenregeln',
-`<div class="merk">√a · √b = √(a·b)<br>√a : √b = √(a/b) (b &gt; 0)<br>Für + und − gibt es <b>keine</b> solche Regel!</div>`,
+`<div class="merk">√a · √b = \\(\\sqrt{a\\cdot b}\\)<br>√a : √b = \\(\\sqrt{\\frac{a}{b}}\\) (b &gt; 0)<br>Für + und − gibt es <b>keine</b> solche Regel!</div>`,
 EX('√2 · √50','= √100 = 10.'),
 EX('√75 : √3','= √25 = 5.'),
 EX('5√3 − 2√3 + √7','Gleiche Wurzeln zusammenfassen: 3√3 + √7.','Weiter geht es nicht: verschiedene Radikanden.'),
-ACH('√9 + √16 = 3 + 4 = 7, aber √(9+16) = 5. Das ist nicht dasselbe!'),
+ACH('√9 + √16 = 3 + 4 = 7, aber \\(\\sqrt{9+16}\\) = 5. Das ist nicht dasselbe!'),
 TRY('√6 · √24 = ?','√144 = 12.')),
 L('Teilweise radizieren und Nenner rational machen',
 P('<b>Teilweise radizieren:</b> Zerlege den Radikanden in „größte Quadratzahl mal Rest“.'),
@@ -5304,11 +5304,11 @@ EX('6/√3','Mit √3 erweitern: 6√3/3.','Kürzen: 2√3.'),
 EX('4/(√7 − √3)','3. binomische Formel: mit (√7 + √3) erweitern.','Nenner: 7 − 3 = 4.','Ergebnis: √7 + √3.'),
 TRY('10/√5 = ?','10√5/5 = 2√5.')),
 L('Wurzeln mit Variablen',
-P('Setze x = −5 ein: √((−5)²) = √25 = 5, also <b>nicht</b> −5, sondern |−5|.'),
-MERK('√(x²) = |x| (der Betrag von x).'),
-EX('√(49a²b⁴)','= 7 · |a| · b². Bei b² braucht man keinen Betrag, weil b² nie negativ ist.'),
-EX('Definitionsmenge von √(2x − 6)','Radikand ≥ 0: 2x − 6 ≥ 0.','x ≥ 3, also D = [3; ∞[.'),
-TRY('Definitionsmenge von √(5 − x)?','x ≤ 5.'))
+P('Setze x = −5 ein: \\(\\sqrt{(-5)^2}\\) = √25 = 5, also <b>nicht</b> −5, sondern |−5|.'),
+MERK('\\(\\sqrt{x^2}\\) = |x| (der Betrag von x).'),
+EX('\\(\\sqrt{49a^2b^4}\\)','= 7 · |a| · b². Bei b² braucht man keinen Betrag, weil b² nie negativ ist.'),
+EX('Definitionsmenge von \\(\\sqrt{2x-6}\\)','Radikand ≥ 0: 2x − 6 ≥ 0.','x ≥ 3, also D = [3; ∞[.'),
+TRY('Definitionsmenge von \\(\\sqrt{5-x}\\)?','x ≤ 5.'))
 ],
 qfunk:[
 L('Die Normalparabel',
@@ -5567,7 +5567,7 @@ wurzel:[
 ()=>{const a=ri(2,9),s=ri(3,9);return A('Definitionsmenge und Seitenlängen',`Ein Quadrat hat den Flächeninhalt ${s*s*2} cm².`,[
  Z(`Die Seitenlänge ist k·√2 cm. Bestimme k.`,s,2,`√${s*s*2} = ${s}√2`),
  Z(`Wie lang ist die Diagonale (in cm)?`,2*s,2,`d = a·√2 = ${s}·2 = ${2*s}`),
- Z(`Der Term √(x − ${a}) ist nur für x ≥ c definiert. Gib c an.`,a,1,`x − ${a} ≥ 0`),
+ Z(`Der Term \\(\\sqrt{x-${a}) ist nur für x ≥ c definiert. Gib c an.`,a,1,`x − ${a} ≥ 0`),
  W(`Vereinfache √(x² + ${2*a}x + ${a*a}).`,`|x + ${a}|`,[`x + ${a}`,`x² + ${a}`,`|x| + ${a}`],2,`Unter der Wurzel steht (x + ${a})².`)])}],
 qfunk:[
 ()=>{const h=nz(-4,4),a=pick([1,2,-1,-2]),s=ri(1,3),k=-a*s*s,b=-2*a*h,c=a*h*h+k;return A('Untersuche die Parabel',`Gegeben ist f(x) = ${term(a,b,c)}.`,[
@@ -6188,10 +6188,10 @@ const TOPICS = [
 {id:'wurzel', nr:'1', name:'Quadratwurzeln', icon:'√',
 kurz:`<ul>
 <li><b>√a</b> ist die <b>nicht negative</b> Zahl, deren Quadrat a ist (a ≥ 0).</li>
-<li>√(a·b) = √a · √b &nbsp; und &nbsp; √(a/b) = √a / √b</li>
-<li><b>√(a+b) ≠ √a + √b</b></li>
-<li>√(x²) = |x|</li>
-<li>Teilweise radizieren: √50 = √(25·2) = 5√2</li>
+<li>\\(\\sqrt{a\\cdot b}\\) = √a · √b &nbsp; und &nbsp; \\(\\sqrt{\\frac{a}{b}}\\) = √a / √b</li>
+<li><b>\\(\\sqrt{a+b}\\) ≠ √a + √b</b></li>
+<li>\\(\\sqrt{x^2}\\) = |x|</li>
+<li>Teilweise radizieren: √50 = \\(\\sqrt{25\\cdot 2}\\) = 5√2</li>
 <li>Nenner rational machen: 1/√3 = √3/3</li>
 <li>√2 ist irrational (nicht als Bruch darstellbar).</li></ul>`,
 lang:`<h4>Was ist eine Quadratwurzel?</h4>
@@ -6205,7 +6205,7 @@ lang:`<h4>Was ist eine Quadratwurzel?</h4>
 <p>√3·√12 = √36 = 6. &nbsp; 3√2 + 5√2 = 8√2 (nur gleiche Wurzeln zusammenfassen). &nbsp; √12 + √27 = 2√3 + 3√3 = 5√3.</p>
 <p>Nenner mit Summe: mit der 3. binomischen Formel erweitern: 1/(√5−2) = (√5+2)/(5−4) = √5+2.</p>
 <h4>Typische Fehler</h4>
-<p>√(9+16) = √25 = 5, <b>nicht</b> 3+4 = 7. &nbsp; √(x²) = |x|, denn für x = −3 ist √9 = 3.</p>`},
+<p>\\(\\sqrt{9+16}\\) = √25 = 5, <b>nicht</b> 3+4 = 7. &nbsp; \\(\\sqrt{x^2}\\) = |x|, denn für x = −3 ist √9 = 3.</p>`},
 
 {id:'qfunk', nr:'2.1', name:'Quadratische Funktionen', icon:'∪',
 kurz:`<ul>
@@ -6364,10 +6364,10 @@ const GEN = {
 wurzel:[
  ()=>{const n=ri(11,25);return num(`Berechne ohne Taschenrechner: √${n*n}`,n,`${n}² = ${n*n}, also √${n*n} = ${n}.`,'Denke an die Quadratzahlen bis 25².')},
  ()=>{const k=ri(2,9),r=pick([2,3,5,6,7]);return mc(`Radiziere teilweise: √${k*k*r}`,`${k}√${r}`,[`${r}√${k}`,`${k*k}√${r}`,`${k+1}√${r}`,`${k}√${r+1}`],`√${k*k*r} = √(${k*k}·${r}) = √${k*k}·√${r} = ${k}√${r}`,'Suche die größte Quadratzahl, die als Faktor enthalten ist.')},
- ()=>{const [a,b]=pick([[2,8],[3,12],[2,18],[5,20],[3,27],[2,32],[6,24],[7,28]]);const v=Math.sqrt(a*b);return num(`Berechne: √${a} · √${b}`,v,`√${a}·√${b} = √${a*b} = ${v}`,'√a·√b = √(a·b)')},
+ ()=>{const [a,b]=pick([[2,8],[3,12],[2,18],[5,20],[3,27],[2,32],[6,24],[7,28]]);const v=Math.sqrt(a*b);return num(`Berechne: √${a} · √${b}`,v,`√${a}·√${b} = √${a*b} = ${v}`,'√a·√b = \\(\\sqrt{a\\cdot b}\\)')},
  ()=>{const r=pick([2,3,5,7]),a=ri(2,9),b=ri(2,9);return mc(`Fasse zusammen: ${a}√${r} + ${b}√${r}`,`${a+b}√${r}`,[`${a+b}√${2*r}`,`${a*b}√${r}`,`√${(a+b)*r}`,`${a+b+1}√${r}`],`Gleiche Wurzeln wie gleiche Variablen: (${a}+${b})√${r} = ${a+b}√${r}`,'Klammere die Wurzel aus.')},
  ()=>{const r=pick([2,3,5,6,7,10]),a=ri(2,9)*r;return mc(`Mache den Nenner rational: ${a} / √${r}`,`${a/r}√${r}`,[`${a}√${r}`,`${a/r}`,`√${a}`,`${r}√${a/r}`,`${a/r+1}√${r}`],`${a}/√${r} = ${a}·√${r}/${r} = ${a/r}√${r}`,'Erweitere mit der Wurzel im Nenner.')},
- ()=>{const k=ri(2,12);return mc(`Vereinfache für beliebiges x: √(${k*k}x²)`,`${k}·|x|`,[`${k}x`,`−${k}x`,`${k*k}·|x|`,`±${k}x`],`√(x²) = |x|, da eine Wurzel nie negativ ist.`,'Was passiert, wenn x negativ ist?')},
+ ()=>{const k=ri(2,12);return mc(`Vereinfache für beliebiges x: √(${k*k}x²)`,`${k}·|x|`,[`${k}x`,`−${k}x`,`${k*k}·|x|`,`±${k}x`],`\\(\\sqrt{x^2}\\) = |x|, da eine Wurzel nie negativ ist.`,'Was passiert, wenn x negativ ist?')},
  ()=>{const n=ri(3,11),m=n*n+ri(1,2*n);return mc(`Zwischen welchen ganzen Zahlen liegt √${m}?`,`${n} und ${n+1}`,[`${n-1} und ${n}`,`${n+1} und ${n+2}`,`${n+2} und ${n+3}`],`${n*n} < ${m} < ${(n+1)*(n+1)}`,'Vergleiche mit Quadratzahlen.')},
  ()=>{const [p,q,h]=pick([[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15]]);return num(`Berechne: √(${p*p} + ${q*q})`,h,`Erst addieren: √${p*p+q*q} = ${h}. Nicht einzeln radizieren!`,'Die Summe zuerst ausrechnen.')},
  ()=>{const a=pick([2,3,5,7,10]),x=Math.floor(Math.sqrt(a))+1,n=(x+a/x)/2;return num(`Heron-Verfahren für √${a} mit Startwert x = ${x}. Berechne den nächsten Näherungswert (2 Nachkommastellen).`,Math.round(n*100)/100,`x_neu = (x + a/x)/2 = (${x} + ${de(a/x,4)})/2 ≈ ${de(n)}`,'x_neu = (x + a/x) : 2','',0.006)},
@@ -6485,11 +6485,11 @@ P('Das ist ein <b>Widerspruchsbeweis</b>: Man nimmt das Gegenteil an und zeigt, 
 MERK('Weil die Annahme zu einem Widerspruch führt, ist sie falsch: √2 ist nicht als Bruch darstellbar.'),
 TRY('Warum ist „vollständig gekürzt“ wichtig?','Nur deshalb ist „beide gerade“ ein Widerspruch.')),
 L('Rechenregeln',
-`<div class="merk">√a · √b = √(a·b)<br>√a : √b = √(a/b) (b &gt; 0)<br>Für + und − gibt es <b>keine</b> solche Regel!</div>`,
+`<div class="merk">√a · √b = \\(\\sqrt{a\\cdot b}\\)<br>√a : √b = \\(\\sqrt{\\frac{a}{b}}\\) (b &gt; 0)<br>Für + und − gibt es <b>keine</b> solche Regel!</div>`,
 EX('√2 · √50','= √100 = 10.'),
 EX('√75 : √3','= √25 = 5.'),
 EX('5√3 − 2√3 + √7','Gleiche Wurzeln zusammenfassen: 3√3 + √7.','Weiter geht es nicht: verschiedene Radikanden.'),
-ACH('√9 + √16 = 3 + 4 = 7, aber √(9+16) = 5. Das ist nicht dasselbe!'),
+ACH('√9 + √16 = 3 + 4 = 7, aber \\(\\sqrt{9+16}\\) = 5. Das ist nicht dasselbe!'),
 TRY('√6 · √24 = ?','√144 = 12.')),
 L('Teilweise radizieren und Nenner rational machen',
 P('<b>Teilweise radizieren:</b> Zerlege den Radikanden in „größte Quadratzahl mal Rest“.'),
@@ -6500,11 +6500,11 @@ EX('6/√3','Mit √3 erweitern: 6√3/3.','Kürzen: 2√3.'),
 EX('4/(√7 − √3)','3. binomische Formel: mit (√7 + √3) erweitern.','Nenner: 7 − 3 = 4.','Ergebnis: √7 + √3.'),
 TRY('10/√5 = ?','10√5/5 = 2√5.')),
 L('Wurzeln mit Variablen',
-P('Setze x = −5 ein: √((−5)²) = √25 = 5, also <b>nicht</b> −5, sondern |−5|.'),
-MERK('√(x²) = |x| (der Betrag von x).'),
-EX('√(49a²b⁴)','= 7 · |a| · b². Bei b² braucht man keinen Betrag, weil b² nie negativ ist.'),
-EX('Definitionsmenge von √(2x − 6)','Radikand ≥ 0: 2x − 6 ≥ 0.','x ≥ 3, also D = [3; ∞[.'),
-TRY('Definitionsmenge von √(5 − x)?','x ≤ 5.'))
+P('Setze x = −5 ein: \\(\\sqrt{(-5)^2}\\) = √25 = 5, also <b>nicht</b> −5, sondern |−5|.'),
+MERK('\\(\\sqrt{x^2}\\) = |x| (der Betrag von x).'),
+EX('\\(\\sqrt{49a^2b^4}\\)','= 7 · |a| · b². Bei b² braucht man keinen Betrag, weil b² nie negativ ist.'),
+EX('Definitionsmenge von \\(\\sqrt{2x-6}\\)','Radikand ≥ 0: 2x − 6 ≥ 0.','x ≥ 3, also D = [3; ∞[.'),
+TRY('Definitionsmenge von \\(\\sqrt{5-x}\\)?','x ≤ 5.'))
 ],
 qfunk:[
 L('Die Normalparabel',
@@ -6763,7 +6763,7 @@ wurzel:[
 ()=>{const a=ri(2,9),s=ri(3,9);return A('Definitionsmenge und Seitenlängen',`Ein Quadrat hat den Flächeninhalt ${s*s*2} cm².`,[
  Z(`Die Seitenlänge ist k·√2 cm. Bestimme k.`,s,2,`√${s*s*2} = ${s}√2`),
  Z(`Wie lang ist die Diagonale (in cm)?`,2*s,2,`d = a·√2 = ${s}·2 = ${2*s}`),
- Z(`Der Term √(x − ${a}) ist nur für x ≥ c definiert. Gib c an.`,a,1,`x − ${a} ≥ 0`),
+ Z(`Der Term \\(\\sqrt{x-${a}) ist nur für x ≥ c definiert. Gib c an.`,a,1,`x − ${a} ≥ 0`),
  W(`Vereinfache √(x² + ${2*a}x + ${a*a}).`,`|x + ${a}|`,[`x + ${a}`,`x² + ${a}`,`|x| + ${a}`],2,`Unter der Wurzel steht (x + ${a})².`)])}],
 qfunk:[
 ()=>{const h=nz(-4,4),a=pick([1,2,-1,-2]),s=ri(1,3),k=-a*s*s,b=-2*a*h,c=a*h*h+k;return A('Untersuche die Parabel',`Gegeben ist f(x) = ${term(a,b,c)}.`,[
