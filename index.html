@@ -41,7 +41,7 @@ input:not([type=checkbox]){font:inherit;font-size:19px;padding:11px;border-radiu
 details{border-bottom:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:600}
 .box{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:4px 10px}
 table.vf{border-collapse:collapse;width:100%;text-align:center}.vf td,.vf th{border:1px solid var(--line);padding:6px}
-.fig{width:100%;max-width:360px;display:block;margin:8px auto;fill:var(--tx);font-size:14px}
+.fig{width:100%;max-width:360px;display:block;margin:8px auto;fill:var(--tx);font-size:14px}.parabel-figure{margin:12px auto;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--card);max-width:380px}.parabel-figure svg{display:block;width:100%;height:auto}.parabel-figure figcaption{font-size:12px;color:var(--mu);text-align:center;margin-top:4px}
 .fig .ax{stroke:var(--mu);stroke-width:1}.fig .ln{stroke:var(--tx);stroke-width:2;fill:none}.fig .ln2{stroke:var(--ac);stroke-width:2.5;fill:none}.fig .pt{fill:var(--ac)}.fig .shape{fill:none;stroke:var(--ac);stroke-width:2.5}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
 nav button{flex:1;border:0;background:none;font-size:12px;padding:4px;color:var(--mu)}nav button span{display:block;font-size:20px}nav .on{color:var(--ac);font-weight:700}
@@ -581,9 +581,21 @@ TRY('Definitionsmenge von \\(\\sqrt{5-x}\\)?','x ≤ 5.'))
 ],
 qfunk:[
 L('Die Normalparabel',
-P('Eine <b>quadratische Funktion</b> enthält x² als höchste Potenz. Die einfachste ist f(x) = x².'),
-`<table class="vf"><tr><th>x</th><td>−3</td><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>x²</th><td>9</td><td>4</td><td>1</td><td>0</td><td>1</td><td>4</td><td>9</td></tr></table>`,
-P('Du siehst: links und rechts gleiche Werte → <b>achsensymmetrisch</b> zur y-Achse. Der tiefste Punkt (0|0) ist der <b>Scheitel</b>. Vom Scheitel aus gilt: 1 nach rechts → 1 hoch, 2 nach rechts → 4 hoch, 3 nach rechts → 9 hoch.'),
+P('Eine <b>quadratische Funktion</b> enthält x² als höchste Potenz. Die einfachste quadratische Funktion ist die <b>Normalparabel</b> \\(f(x)=x^2\\). Ihr Graph ist eine U-förmige Kurve. Jeder x-Wert wird quadriert und ergibt den zugehörigen y-Wert.'),
+`<div class="merk"><b>Wertetabelle der Normalparabel</b><table class="vf"><tr><th>x</th><td>−3</td><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>y = x²</th><td>9</td><td>4</td><td>1</td><td>0</td><td>1</td><td>4</td><td>9</td></tr></table></div>`,
+`<figure class="parabel-figure"><svg viewBox="0 0 340 270" role="img" aria-label="Koordinatensystem mit Normalparabel y gleich x Quadrat, Scheitel S bei null null und Symmetrieachse y-Achse">
+<defs><marker id="parArrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="currentColor" stroke-width="1"/></marker></defs>
+<g stroke="var(--line)" stroke-width="1"><path d="M40 30V235M80 30V235M120 30V235M160 30V235M200 30V235M240 30V235M280 30V235M25 50H315M25 90H315M25 130H315M25 170H315M25 210H315"/></g>
+<path d="M25 130H320M160 245V18" stroke="var(--tx)" stroke-width="1.6" marker-end="url(#parArrow)"/>
+<path d="M160 24V235" stroke="var(--ac)" stroke-width="1.8" stroke-dasharray="5 5"/>
+<path d="M48 30 Q160 430 272 30" fill="none" stroke="#315bd6" stroke-width="3"/>
+<g fill="#315bd6"><circle cx="80" cy="90" r="4"/><circle cx="120" cy="120" r="4"/><circle cx="160" cy="130" r="5"/><circle cx="200" cy="120" r="4"/><circle cx="240" cy="90" r="4"/></g>
+<g fill="var(--tx)" font-size="11"><text x="322" y="126">x</text><text x="168" y="18">y</text><text x="168" y="144">0</text><text x="168" y="158" fill="#315bd6" font-weight="700">S(0|0)</text><text x="168" y="42" fill="#315bd6">Symmetrieachse</text><text x="85" y="82">(-2|4)</text><text x="207" y="112">(1|1)</text><text x="273" y="30">y = x²</text><text x="305" y="144">x</text></g>
+<g stroke="var(--mu)" stroke-width="1"><path d="M80 126v8M120 126v8M200 126v8M240 126v8M156 90h8M156 50h8"/></g>
+</svg><figcaption>Abb. 1: Normalparabel mit Scheitel S(0|0) und Symmetrieachse (y-Achse).</figcaption></figure>`,
+P('Der tiefste Punkt der Normalparabel heißt <b>Scheitel</b>. Er liegt bei S(0|0). Die gestrichelte senkrechte Linie ist die <b>Symmetrieachse</b>. Links und rechts davon ist der Graph spiegelbildlich: Zum Beispiel haben x = −2 und x = 2 denselben Funktionswert 4.'),
+P('So entsteht der Graph: Trage zuerst die Punkte aus der Wertetabelle ins Koordinatensystem ein: (−3|9), (−2|4), (−1|1), (0|0), (1|1), (2|4), (3|9). Verbinde sie anschließend mit einer gleichmäßigen, nach oben geöffneten Kurve. Die Kurve darf nicht aus geraden Strecken bestehen.'),
+P('Vom Scheitel aus kannst du die Veränderung ablesen: Gehst du 1 Einheit nach rechts oder links, steigt die Parabel um 1 Einheit. Bei 2 Einheiten sind es 4, bei 3 Einheiten 9. Das folgt direkt aus dem Quadrieren.'),
 ACH('(−3)² = 9, aber −3² = −9. Beim Einsetzen negativer Zahlen immer Klammern setzen.'),
 TRY('Liegt P(5|25) auf y = x²?','Ja, 5² = 25.')),
 L('Strecken, Stauchen, Spiegeln: der Faktor a',
