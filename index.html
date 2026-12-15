@@ -200,7 +200,7 @@ function typesetMath(root) {
   function hasMath(el){
     if(!el || el.nodeType!==1 || el.hasAttribute('data-math-typeset') || el.closest('mjx-container')) return false;
     const t=el.textContent||'';
-    return t.includes('
+    return t.includes('$') || t.includes('\\(') || t.includes('\\[');
   }
   function render(el){
     if(!hasMath(el)) return;
