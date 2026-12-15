@@ -2290,7 +2290,7 @@ function badges(){
 
 let run=null; // laufende Übung
 function start(list,title,mode,pos=0,right=0){run={list,title,mode,pos,right,done:false};showQ()}
-function view(html){$('#main').innerHTML=html;scrollTo(0,0)}
+function view(html){$('#main').innerHTML=html;typesetMath($('#main'));requestAnimationFrame(()=>typesetMath($('#main'));scrollTo(0,0)}
 function showQ(){
   const r=run,q=r.list[r.pos];r.done=false;
   view(`<div class="row between"><button class="link" data-a="quit">← Zurück</button><span class="muted">${r.title} · ${r.pos+1}/${r.list.length}</span></div>
@@ -3486,7 +3486,7 @@ function badges(){
 
 let run=null; // laufende Übung
 function start(list,title,mode,pos=0,right=0){run={list,title,mode,pos,right,done:false};showQ()}
-function view(html){$('#main').innerHTML=html;scrollTo(0,0)}
+function view(html){$('#main').innerHTML=html;typesetMath($('#main'));requestAnimationFrame(()=>typesetMath($('#main'));scrollTo(0,0)}
 function showQ(){
   const r=run,q=r.list[r.pos];r.done=false;
   view(`<div class="row between"><button class="link" data-a="quit">← Zurück</button><span class="muted">${r.title} · ${r.pos+1}/${r.list.length}</span></div>
@@ -5865,7 +5865,7 @@ function badges(){
 
 let run=null; // laufende Übung
 function start(list,title,mode,pos=0,right=0){run={list,title,mode,pos,right,done:false};showQ()}
-function view(html){$('#main').innerHTML=html;scrollTo(0,0)}
+function view(html){$('#main').innerHTML=html;typesetMath($('#main'));requestAnimationFrame(()=>typesetMath($('#main'));scrollTo(0,0)}
 function showQ(){
   const r=run,q=r.list[r.pos];r.done=false;
   view(`<div class="row between"><button class="link" data-a="quit">← Zurück</button><span class="muted">${r.title} · ${r.pos+1}/${r.list.length}</span></div>
@@ -7061,7 +7061,7 @@ function badges(){
 
 let run=null; // laufende Übung
 function start(list,title,mode,pos=0,right=0){run={list,title,mode,pos,right,done:false};showQ()}
-function view(html){$('#main').innerHTML=html;scrollTo(0,0)}
+function view(html){$('#main').innerHTML=html;typesetMath($('#main'));requestAnimationFrame(()=>typesetMath($('#main'));scrollTo(0,0)}
 function showQ(){
   const r=run,q=r.list[r.pos];r.done=false;
   view(`<div class="row between"><button class="link" data-a="quit">← Zurück</button><span class="muted">${r.title} · ${r.pos+1}/${r.list.length}</span></div>
