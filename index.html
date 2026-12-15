@@ -187,11 +187,11 @@ function convertRadicals(root) {
     const node = walker.currentNode;
     const parent = node.parentElement;
     if (!parent || parent.closest('script,style,textarea,pre,code,mjx-container')) continue;
-    if (/√(?:\\([^()]*\\)|[A-Za-z0-9]+(?:[.,][0-9]+)?(?:²|³)?)/.test(node.nodeValue)) nodes.push(node);
+    if (/√(?:\([^()]*\)|[A-Za-z0-9]+(?:[.,][0-9]+)?(?:²|³)?)/.test(node.nodeValue)) nodes.push(node);
   }
   for (const node of nodes) {
-    node.nodeValue = node.nodeValue.replace(/√(\\([^()]*\\)|[A-Za-z0-9]+(?:[.,][0-9]+)?(?:²|³)?)/g, (_, rad) =>
-      '\\\\(\\\\sqrt{' + rad.replace(/^\\(|\\)$/g, '') + '}\\\\)'
+    node.nodeValue = node.nodeValue.replace(/√(\([^()]*\)|[A-Za-z0-9]+(?:[.,][0-9]+)?(?:²|³)?)/g, (_, rad) =>
+      '\\(\\sqrt{' + rad.replace(/^\(|\)$/g, '') + '}\\)'
     );
   }
 }
